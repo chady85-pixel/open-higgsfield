@@ -1,0 +1,169 @@
+{
+ "version": 1,
+ "packs": [
+  {
+   "id": "pack-pilates",
+   "handle": "pack-pilates-moveform",
+   "nom": "Pack Pilates",
+   "prix": 59.89,
+   "programmes": [
+    "pilates"
+   ],
+   "materiel": [
+    "tapis",
+    "anneau",
+    "chaussettes",
+    "bandes"
+   ],
+   "pdf": false,
+   "variantes": [
+    {
+     "id": 64454638633290,
+     "taille": "S (36–38)"
+    },
+    {
+     "id": 65390680572234,
+     "taille": "M (39–40)"
+    },
+    {
+     "id": 65390680605002,
+     "taille": "L (41–42)"
+    },
+    {
+     "id": 65390680637770,
+     "taille": "XL"
+    }
+   ],
+   "image": "boutique/pack-pilates.jpg",
+   "visible": true
+  },
+  {
+   "id": "pack-mobilite",
+   "handle": "pack-mobilite-moveform",
+   "nom": "Pack Mobilité",
+   "prix": 68.9,
+   "programmes": [
+    "mobilite28"
+   ],
+   "materiel": [
+    "flexoring",
+    "rouleau",
+    "sangle"
+   ],
+   "pdf": true,
+   "variantes": [
+    {
+     "id": 64454638600522,
+     "taille": ""
+    }
+   ],
+   "image": "boutique/pack-mobilite.jpg",
+   "visible": true
+  },
+  {
+   "id": "pack-pilates-premium",
+   "handle": "pack-pilates-premium-moveform-tapis-anneau-chaussettes-et-flexoring",
+   "nom": "Pack Pilates Premium",
+   "prix": 87.89,
+   "programmes": [
+    "pilates"
+   ],
+   "materiel": [
+    "tapis",
+    "anneau",
+    "chaussettes",
+    "flexoring",
+    "bandes"
+   ],
+   "pdf": false,
+   "variantes": [
+    {
+     "id": 64868410229066,
+     "taille": "S (36–38)"
+    },
+    {
+     "id": 65390680998218,
+     "taille": "M (39–40)"
+    },
+    {
+     "id": 65390681030986,
+     "taille": "L (41–42)"
+    },
+    {
+     "id": 65390681063754,
+     "taille": "XL"
+    }
+   ],
+   "image": "boutique/pack-pilates-premium.jpg",
+   "visible": true
+  },
+  {
+   "id": "pack-recuperation",
+   "handle": "pack-recuperation-mobilite-moveform-roue-de-yoga-tapis-acupression-rouleau-sangle-et-programme-pdf",
+   "nom": "Pack Récupération & Mobilité",
+   "prix": 107.95,
+   "programmes": [
+    "recuperation",
+    "mobilite28"
+   ],
+   "materiel": [
+    "roue",
+    "acupression",
+    "rouleau",
+    "sangle",
+    "balle"
+   ],
+   "pdf": true,
+   "variantes": [
+    {
+     "id": 64931236348234,
+     "taille": ""
+    }
+   ],
+   "image": "boutique/pack-recuperation.jpg",
+   "visible": true
+  },
+  {
+   "id": "pack-force",
+   "handle": "pack-force-kettlebell-moveform-soft-kettlebell-8-kg-roue-abdominale-et-elastiques",
+   "nom": "Pack Force Kettlebell",
+   "prix": 128.97,
+   "programmes": [
+    "force"
+   ],
+   "materiel": [
+    "kettlebell",
+    "roue-abdominale",
+    "elastiques"
+   ],
+   "pdf": true,
+   "variantes": [
+    {
+     "id": 64933505237322,
+     "taille": ""
+    }
+   ],
+   "image": "boutique/pack-force.jpg",
+   "visible": true
+  },
+  {
+   "id": "flexoring",
+   "handle": "flexoring-sveltus-ref-1911-a-confirmer",
+   "nom": "Flexoring Sveltus",
+   "prix": 29.9,
+   "programmes": [],
+   "materiel": [
+    "flexoring"
+   ],
+   "pdf": false,
+   "variantes": [
+    {
+     "id": 64454641156426,
+     "taille": ""
+    }
+   ],
+   "image": "boutique/flexoring.jpg",
+   "visible": true
+  }
+ ]
+}
