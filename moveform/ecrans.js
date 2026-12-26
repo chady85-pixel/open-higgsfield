@@ -4,7 +4,7 @@ const lea=(pose,alt='Léa, coach MOVEFORM')=>`<img class="lea pose-${esc(pose)}"
 const promesse='<p class="promesse">BOUGE <em>MIEUX</em>, CHEZ TOI.</p>'
 const prenom=()=>U.prenom?' '+esc(U.prenom):''
 const LIVRAISON=65,FRAIS=7.99
-const conditions=['Livraison offerte dès 65 €, sinon 7,99 €','Préparé à la commande, expédié sous 8 jours ouvrés','Retours sous 14 jours','Paiement sécurisé','Produits Sveltus']
+const conditions=['Livraison offerte dès 65 €, sinon 7,99 €','Préparé à la commande, délai moyen de 8 jours ouvrés','Retours sous 14 jours','Paiement sécurisé','Produits Sveltus']
 
 // ---------- Première ouverture ----------
 function welcome(){
@@ -20,7 +20,7 @@ const questions=[
  ['moment','Ton moment préféré ?',Object.entries(moments).map(([k,[a]])=>[k,a,'']),false]]
 function debut(n){
  const [cle,titre,choix,multi,aide]=questions[n-1],v=U[cle]
- return `<section class="debut"><div class="row"><a class="rond" aria-label="Retour" href="#${n>1?'debut/'+(n-1):'accueil'}">${symbol('back')}</a><span class="muted">${n} sur ${questions.length}</span><a class="muted" href="#${n<6?'debut/'+(n+1):'resultat'}">Passer</a></div><div class="bar"><div style="width:${n/6*100}%"></div></div><div class="bulle">${lea('bienvenue','')}<h1>${titre}</h1></div>${aide?`<p class="muted">${aide}</p>`:''}
+ return `<section class="debut"><div class="row"><a class="rond" aria-label="Retour" href="#${n>1?'debut/'+(n-1):'accueil'}">${symbol('back')}</a><span class="muted">${n} sur ${questions.length}</span><a class="muted" href="#${n<6?'debut/'+(n+1):'resultat'}">Passer</a></div><div class="bar"><div style="width:${n/6*100}%"></div></div><div class="bulle">${lea('visage','')}<h1>${titre}</h1></div>${aide?`<p class="muted">${aide}</p>`:''}
  <div class="choix ${multi?'multi':''}">${many(choix,([k,a,b,img])=>`<button aria-pressed="${multi?v.includes(k):v===k}" onclick="repondre(${n},'${k}',this)">${img?`<img src="${img}" alt="">`:''}<span><b>${a}</b>${b?`<small>${b}</small>`:''}</span></button>`)}</div>
  ${multi?`<a class="btn" href="#${n<6?'debut/'+(n+1):'resultat'}">Continuer</a>`:''}</section>`
 }
@@ -34,7 +34,7 @@ function repondre(n,k,b){
 }
 function resultat(){
  const conseil=B.programmes.find(p=>p.objectif===U.objectif&&p.id!=='decouverte'&&prochaine(p)>=0)
- return `<section>${lea('bravo','Léa, pouce levé')}<h1>Ton point de <em>départ</em></h1><p>On commence par les 7 jours de mobilité : gratuits, sans compte. ${conseil?'Ensuite, je te conseille <b>'+esc(conseil.titre)+'</b>.':''}</p><label>Ton prénom (facultatif)<input autocomplete="given-name" maxlength="30" value="${esc(U.prenom)}" oninput="U.prenom=this.value.trim();saveU()"></label><a class="btn" href="#seance/1" onclick="U.actif='decouverte';saveU()">Commencer le jour 1 ${symbol('next')}</a><a class="link centre" href="#accueil">Voir l’accueil d’abord</a><p class="muted petit">Tes réponses sont enregistrées sur cet appareil. <a href="#confidentialite">Tes données</a></p></section>`
+ return `<section>${lea('bienvenue','Léa, souriante, dans son salon')}<h1>Ton point de <em>départ</em></h1><p>On commence par les 7 jours de mobilité : gratuits, sans compte. ${conseil?'Ensuite, je te conseille <b>'+esc(conseil.titre)+'</b>.':''}</p><label>Ton prénom (facultatif)<input autocomplete="given-name" maxlength="30" value="${esc(U.prenom)}" oninput="U.prenom=this.value.trim();saveU()"></label><a class="btn" href="#seance/1" onclick="U.actif='decouverte';saveU()">Commencer le jour 1 ${symbol('next')}</a><a class="link centre" href="#accueil">Voir l’accueil d’abord</a><p class="muted petit">Tes réponses sont enregistrées sur cet appareil. <a href="#confidentialite">Tes données</a></p></section>`
 }
 
 // ---------- Aujourd'hui ----------
@@ -129,7 +129,7 @@ let validee=null
 function fin(ref){
  validee=null
  const l=lastSummary?.ref===ref?lastSummary:null
- return `<section class="fin">${lea('bravo','Léa te félicite, pouce levé')}<h1>Bravo${prenom()} <em>!</em></h1><p>${l&&l.elapsed>=1000?`Tu as bougé <b>${fmt(l.elapsed)}</b>. `:''}${esc(titreEtape(ref))}, c’est fait.</p><h2>Comment c’était ?</h2><div class="ressenti">${many(ressentis,([k,t],i)=>`<button onclick="noter('${ref}','${k}')"><svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="17"/><path d="${['M12 23q8 8 16 0','M12 25q8 4 16 0','M12 26h16'][i]}M14 15v2M26 15v2"/></svg>${t}</button>`)}</div><div id="suite"></div></section>`
+ return `<section class="fin">${lea('bravo','Léa, assise en tailleur, respire calmement')}<h1>Bravo${prenom()} <em>!</em></h1><p>${l&&l.elapsed>=1000?`Tu as bougé <b>${fmt(l.elapsed)}</b>. `:''}${esc(titreEtape(ref))}, c’est fait.</p><h2>Comment c’était ?</h2><div class="ressenti">${many(ressentis,([k,t],i)=>`<button onclick="noter('${ref}','${k}')"><svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="17"/><path d="${['M12 23q8 8 16 0','M12 25q8 4 16 0','M12 26h16'][i]}M14 15v2M26 15v2"/></svg>${t}</button>`)}</div><div id="suite"></div></section>`
 }
 function finJour(n){return fin('jour:'+n)}
 function noter(ref,k){
@@ -175,7 +175,7 @@ function cartesApresSeance(){
 function bilanProgramme(id){
  const p=programme(id);if(!p)return programmes()
  const l=U.journal.filter(x=>p.etapes.includes(x.id)),s=suggestion(p)
- return `<section class="fin">${lea('bravo','Léa te félicite')}<h1>${esc(p.titre)}, <em>terminé.</em></h1><div class="badge gagne">${symbol('check',26)}<b>${esc(p.titre)}</b></div><div class="chiffres"><div><b>${faites(p)}</b>étapes validées</div><div><b>${l.length||faites(p)}</b>séances</div><div><b>${minutesDe(l)}</b>minutes</div></div>${p.id==='decouverte'?'<p>Une semaine complète, chez toi. Prends un instant pour sentir ce qui a changé.</p>'+link('etape/1','Mes repères de la semaine')+link('mesures','Reprendre mes mesures'):''}${s?`<h2>Et maintenant ?</h2>${carteProgramme(s)}`:''}${btn('accueil','Retour à l’accueil','ghost')}</section>`
+ return `<section class="fin">${lea('bravo','Léa, assise en tailleur, respire calmement')}<h1>${esc(p.titre)}, <em>terminé.</em></h1><div class="badge gagne">${symbol('check',26)}<b>${esc(p.titre)}</b></div><div class="chiffres"><div><b>${faites(p)}</b>étapes validées</div><div><b>${l.length||faites(p)}</b>séances</div><div><b>${minutesDe(l)}</b>minutes</div></div>${p.id==='decouverte'?'<p>Une semaine complète, chez toi. Prends un instant pour sentir ce qui a changé.</p>'+link('etape/1','Mes repères de la semaine')+link('mesures','Reprendre mes mesures'):''}${s?`<h2>Et maintenant ?</h2>${carteProgramme(s)}`:''}${btn('accueil','Retour à l’accueil','ghost')}</section>`
 }
 
 // ---------- Progression ----------
@@ -196,7 +196,7 @@ function progression(){
 // ---------- Boutique ----------
 const prixPack=(k,t)=>{const v=k.variantes.find(v=>String(v.id)===String(t));return v?.prix??k.prix}
 function boutiquePage(){
- return `<section><h1>La <em>boutique</em></h1><p>Aucun accessoire n’est nécessaire pour suivre tes séances. Ceux-ci les prolongent.</p><div class="packs">${many(boutique.packs.filter(k=>k.visible!==false),k=>`<a class="pack" href="#pack/${k.id}"><img src="${esc(k.image)}" alt="${esc(k.nom)}" loading="lazy"><div><h3>${esc(k.nom)}</h3><p class="petit muted">${esc(k.materiel.map(nomMat).join(', '))}${k.pdf?', programme PDF':''}</p><b class="prix">${euros(k.prix)}</b></div></a>`)}</div><ul class="conditions">${many(conditions,c=>`<li>${symbol('check',18)}${c}</li>`)}</ul></section>`
+ return `<section><img class="lea pose-salon" src="lea/salon.jpg" alt="Accessoires de Pilates rangés dans un panier, au salon"><h1>La <em>boutique</em></h1><p>Aucun accessoire n’est nécessaire pour suivre tes séances. Ceux-ci les prolongent.</p><div class="packs">${many(boutique.packs.filter(k=>k.visible!==false),k=>`<a class="pack" href="#pack/${k.id}"><img src="${esc(k.image)}" alt="${esc(k.nom)}" loading="lazy"><div><h3>${esc(k.nom)}</h3><p class="petit muted">${esc(k.materiel.map(nomMat).join(', '))}${k.pdf?', programme PDF':''}</p><b class="prix">${euros(k.prix)}</b></div></a>`)}</div><ul class="conditions">${many(conditions,c=>`<li>${symbol('check',18)}${c}</li>`)}</ul></section>`
 }
 function pack(id){
  const k=boutique.packs.find(x=>x.id===id&&x.visible!==false);if(!k)return boutiquePage()
@@ -204,7 +204,7 @@ function pack(id){
  return `<section class="fiche-pack"><img class="photo" src="${esc(k.image)}" alt="${esc(k.nom)}"><h1>${esc(k.nom)}</h1><b class="prix grand">${euros(k.prix)}</b><p>${phrasePack(k)}</p>
  <h2>Ce qu’il y a dedans</h2><div class="liste">${many(k.materiel,m=>`<div class="exo"><span class="vig"><img src="boutique/${esc(m)}.jpg" alt="" onerror="this.remove()"></span><span><b>${esc(nomMat(m))}</b></span><i class="ok">${symbol('check',16)}</i></div>`)}${k.pdf?`<div class="exo"><span class="vig repos">PDF</span><span><b>Programme Mobilité 28</b><small>Envoyé par e-mail après la commande</small></span><i class="ok">${symbol('check',16)}</i></div>`:''}</div>
  ${tailles.length>1?`<label>Taille des chaussettes<select id="taille">${many(tailles,v=>`<option value="${v.id}" ${v.dispo===false?'disabled':''}>${esc(v.taille)}${v.dispo===false?' · indisponible':''}</option>`)}</select></label>`:''}
- <div class="livre">${symbol('camion',26)}<span><b>${f?'Livraison offerte sur ce pack':'Livraison 7,99 €, offerte dès 65 €'}</b><small>Préparé à la commande, expédié sous 8 jours ouvrés</small></span></div>
+ <div class="livre">${symbol('camion',26)}<span><b>${f?'Livraison offerte sur ce pack':'Livraison 7,99 €, offerte dès 65 €'}</b><small>Préparé à la commande, délai moyen de 8 jours ouvrés</small></span></div>
  <button class="btn" ${k.variantes.every(v=>v.dispo===false)?'disabled':''} onclick="ajouter('${k.id}',$('#taille')?.value)">Ajouter au panier <span class="btn-prix">${euros(k.prix)}</span></button>
  <ul class="conditions">${many(conditions.slice(2),c=>`<li>${symbol('check',18)}${c}</li>`)}</ul>${many(k.programmes.map(programme).filter(Boolean),p=>link('programme/'+p.id,'Voir le programme '+esc(p.titre)))}</section>`
 }

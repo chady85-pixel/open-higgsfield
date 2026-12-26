@@ -1,7 +1,7 @@
 {
   "name": "MOVEFORM",
   "short_name": "MOVEFORM",
-  "description": "Bougez mieux, chez vous.",
+  "description": "Bouge mieux, chez toi.",
   "lang": "fr",
   "start_url": "./",
   "scope": "./",

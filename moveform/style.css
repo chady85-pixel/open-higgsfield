@@ -42,7 +42,7 @@ nav [aria-current]{color:#456553;font-weight:650}
 .card{padding:20px;margin:16px 0}.card h3{margin-bottom:4px}
 .lea{width:100%;aspect-ratio:16/9;object-fit:cover;background:#ecdfd0;border-radius:var(--rayon)}
 /* Photos portrait : le cadrage garde toujours le visage de Léa */
-.pose-mobilite{object-position:50% 18%}.pose-pilates{object-position:50% 65%}.pose-recuperation{object-position:50% 95%}.pose-force{object-position:50% 33%}.pose-respiration{object-position:50% 58%}
+.pose-bienvenue{object-position:50% 72%}.pose-bravo{object-position:50% 58%}.pose-salon{object-position:50% 88%}.pose-mobilite{object-position:50% 18%}.pose-pilates{object-position:50% 65%}.pose-recuperation{object-position:50% 95%}.pose-force{object-position:50% 33%}.pose-respiration{object-position:50% 58%}
 section>.lea{margin-bottom:22px}
 .faits{display:flex;flex-wrap:wrap;align-items:center;gap:4px 8px;color:var(--doux);font-size:15px;margin:6px 0}.faits i{width:4px;height:4px;border-radius:50%;background:var(--terre)}
 .bar{display:block;height:7px;border-radius:7px;background:var(--beige);overflow:hidden;margin:10px 0}.bar>*{display:block;height:100%;border-radius:7px;background:var(--terre)}.metric{font:500 26px Playfair,serif}
@@ -106,7 +106,7 @@ section>.lea{margin-bottom:22px}
 .parcours-seance .verrou .vig{opacity:.5;filter:grayscale(.7)}.parcours-seance .encours .vig{box-shadow:0 0 0 3px var(--sable),0 0 0 6px var(--terre)}.parcours-seance .encours>span:last-child{color:var(--terre-texte);font-weight:600}
 .nuit{display:none}.audio .nuit{position:fixed;inset:0;z-index:20;background:#000;color:#8f9a92;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;text-align:center;width:100%}.nuit .clock2{font:400 58px Playfair,serif}.nuit small{color:#6d756f}
 /* Accueil Léa et questions */
-.welcome{max-width:720px;margin:auto;min-height:100dvh;display:flex;flex-direction:column;justify-content:center}.welcome>.lea{border-radius:0;height:46dvh;aspect-ratio:auto;object-position:54% 30%}.welcome .mot{padding:26px 24px}.welcome .marque{display:block;margin-bottom:26px}.welcome .promesse{text-align:center}.welcome h1,.welcome .mot>p{text-align:center}
+.welcome{max-width:720px;margin:auto;min-height:100dvh;display:flex;flex-direction:column;justify-content:center}.welcome>.lea{border-radius:0;height:46dvh;aspect-ratio:auto;object-position:80% 78%}.welcome .mot{padding:26px 24px}.welcome .marque{display:block;margin-bottom:26px}.welcome .promesse{text-align:center}.welcome h1,.welcome .mot>p{text-align:center}
 .debut{padding-top:calc(16px + env(safe-area-inset-top))}.bulle{display:flex;align-items:center;gap:16px;margin:22px 0 14px}.bulle h1{font-size:29px}.bulle .lea{flex:none;width:84px;height:84px;border-radius:50%;object-position:50% 0;object-fit:cover;transform:none}
 .choix{display:grid;gap:12px;margin:18px 0}.choix button{background:var(--blanc);border:1.5px solid transparent;border-radius:20px;padding:17px 20px;min-height:66px;box-shadow:var(--ombre);display:flex;align-items:center;gap:14px;transition:background .2s ease-out}.choix b{font-weight:600}.choix.multi{grid-template-columns:1fr 1fr}.choix img{width:46px;height:46px;border-radius:12px;object-fit:cover}.choix.multi button{padding:13px;line-height:1.3}
 /* Fin de séance */

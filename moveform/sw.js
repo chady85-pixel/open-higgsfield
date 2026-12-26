@@ -1,6 +1,6 @@
 // Coquille en cache, contenus d'abord en ligne, vidéos téléchargées lisibles hors ligne.
 const version='moveform-web-4',HL='moveform-hors-ligne'
-const files=['./','style.css','donnees.js','seance.js','ecrans.js','app.js','programme.json','bibliotheque.json','boutique.json','192.png','512.png','app.webmanifest','polices/inter-latin-wght-normal.woff2','polices/playfair-display-latin-wght-normal.woff2','polices/playfair-display-latin-wght-italic.woff2','lea/bienvenue.jpg','lea/bravo.jpg','lea/force.jpg','lea/mobilite.jpg','lea/pilates.jpg','lea/recuperation.jpg','lea/respiration.jpg']
+const files=['./','style.css','donnees.js','seance.js','ecrans.js','app.js','programme.json','bibliotheque.json','boutique.json','192.png','512.png','app.webmanifest','polices/inter-latin-wght-normal.woff2','polices/playfair-display-latin-wght-normal.woff2','polices/playfair-display-latin-wght-italic.woff2','lea/bienvenue.jpg','lea/visage.jpg','lea/salon.jpg','lea/bravo.jpg','lea/force.jpg','lea/mobilite.jpg','lea/pilates.jpg','lea/recuperation.jpg','lea/respiration.jpg']
 self.oninstall=e=>e.waitUntil(caches.open(version).then(c=>c.addAll(files.map(f=>new Request(f,{cache:'reload'})))).then(()=>self.skipWaiting()))
 self.onactivate=e=>e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x.startsWith('moveform-web-')&&x!==version).map(x=>caches.delete(x)))).then(()=>clients.claim()))
 async function morceau(r,range){
