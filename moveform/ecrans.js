@@ -120,7 +120,7 @@ function exercice(id){
  const e=B.exercices[id]
  return `<section><div class="ecran fixe ${fondNoir(e.photo)}"><img src="${esc(e.photo)}" alt="Démonstration : ${esc(e.nom)}">${e.video?`<video class="prete" playsinline muted loop ${calme()?'controls':'autoplay'} src="${esc(e.video)}" onerror="this.remove()"></video>`:''}</div><h1>${esc(e.nom)}</h1><p class="faits">${dose(e)} <i></i> ${esc(e.niveau)}</p><p class="faits">${esc(e.zones.join(', '))}</p>
  <ul class="consignes">${many(e.consignes,(c,i)=>`<li><span>${trait(picto[['pos','mvt','res'][i]]||picto.mvt)}</span>${esc(c)}</li>`)}</ul>
- <div class="deux"><div class="card"><h3>Plus facile</h3><p>${esc(e.facile)}</p></div><div class="card"><h3>Plus intense</h3><p>${esc(e.intense)}</p></div></div>
+ <div class="accordeon"><details><summary>Plus facile</summary><p>${esc(e.facile)}</p></details><details><summary>Plus intense</summary><p>${esc(e.intense)}</p></details></div>
  ${e.sans?`<div class="card"><h3>Sans matériel</h3><p>${esc(e.sans)}</p></div>`:''}<h3>Matériel</h3>${e.materiel.length?`<div class="mats">${many(e.materiel,m=>`<div>${['haltères','barre'].includes(m)?'':`<img src="boutique/${esc(m)}.jpg" alt="" onerror="this.remove()">`}<span>${esc(nomMat(m))}${m==='tapis'?' (confort)':''}</span></div>`)}</div>`:'<p>Aucun.</p>'}
  ${link('exercices','Tous les exercices')}</section>`
 }
