@@ -85,7 +85,7 @@ function garderExo(id){
 function oterExo(id){
  const b=copie(D.bibliotheque),l=Object.values(b.seances).filter(s=>s.blocs.some(x=>x.ex===id)||Object.values(s.options||{}).some(o=>o[id]||Object.values(o).includes(id)))
  if(l.length)return dire('Utilisé dans : '+l.map(s=>s.titre).join(', ')+'. Retire-le d’abord.')
- if(b.exercices[id].noms?.length)return dire('Cet exercice sert aux 7 jours de mobilité. Tu peux le modifier, pas le supprimer.')
+ if(b.exercices[id].noms?.length)return dire('Cet exercice sert au programme Mobilité 28. Tu peux le modifier, pas le supprimer.')
  if(!confirm('Supprimer cet exercice ?'))return
  delete b.exercices[id];publier('bibliotheque',b,'exercices')
 }
@@ -125,14 +125,14 @@ function oterSeance(){
 // ---------- Programmes ----------
 function programmes(){return `<div class="row"><h1>Programmes</h1><button class="btn" onclick="editerProg(-1)">Créer</button></div>${many(D.bibliotheque.programmes,(p,i)=>`<button class="lig" onclick="editerProg(${i})"><img src="/lea/${esc(p.lea)}.jpg" alt=""><span><b>${esc(p.titre)}</b><small>${p.etapes.length} étapes · ${esc(objectifs[p.objectif]||'')}</small></span>→</button>`)}`}
 function editerProg(i){E={i,p:copie(i>=0?D.bibliotheque.programmes[i]:{id:'',titre:'',texte:'',objectif:'mobilite',lea:'mobilite',minutes:'10',niveau:'débutant',besoin:'Sans matériel.',etapes:[]})};vueProg();scrollTo(0,0)}
-const fixe=()=>['decouverte','mobilite28'].includes(E.p.id)
+const fixe=()=>E.p.id==='mobilite28'
 function vueProg(){
  const p=E.p,o={};D.jours.forEach((j,i)=>o['jour:'+(i+1)]='Jour '+(i+1)+' · '+j.titre);for(const [k,s] of Object.entries(D.bibliotheque.seances))if(!/^j\d+$/.test(k))o[k]=s.titre
  const lib=Object.entries(o).filter(([k])=>!k.startsWith('jour:')),opt=v=>many(p.etapes.some(e=>e.startsWith('jour:'))?Object.entries(o):lib,([k,t])=>`<option value="${k}" ${k===v?'selected':''}>${esc(t)}</option>`)
- main.innerHTML=`<section><h1>${esc(p.titre)||'Nouveau programme'}</h1>${champ('titre','Titre',p.titre)}${champ('texte','Description courte',p.texte)}<div class="grille">${choix('objectif','Objectif',objectifs,p.objectif)}${choix('lea','Photo de Léa',poses,p.lea)}${choix('niveau','Niveau',Object.fromEntries(niveaux.map(n=>[n,n])),p.niveau)}${champ('minutes','Minutes par séance',p.minutes)}</div>${champ('besoin','Matériel requis, en toute honnêteté',p.besoin)}
+ main.innerHTML=`<section><h1>${esc(p.titre)||'Nouveau programme'}</h1>${champ('titre','Titre',p.titre)}${champ('texte','Description courte',p.texte)}<div class="grille">${choix('objectif','Objectif',objectifs,p.objectif)}${choix('lea','Photo de Léa',poses,p.lea)}${choix('niveau','Niveau',Object.fromEntries(niveaux.map(n=>[n,n])),p.niveau)}${champ('minutes','Minutes par séance',p.minutes)}${choix('bientot','Contenu',{'':'Complet',oui:'Incomplet · « Arrive bientôt »'},p.bientot?'oui':'')}</div>${champ('besoin','Matériel requis, en toute honnêteté',p.besoin)}
  <h3>Étapes, dans l’ordre</h3>${fixe()?'<p class="alerte">Les jours de ce programme portent la progression de tes utilisateurs. Leur ordre est donc fixe. Tu peux modifier leurs textes et leurs exercices.</p>'+`<p>${p.etapes.length} jours</p>`:`<div class="etapes">${many(p.etapes,(e,i)=>`<div class="bloc"><b>${i+1}</b><select aria-label="Séance" onchange="E.p.etapes[${i}]=this.value">${opt(e)}</select>${outils('E.p.etapes',i,'vueProg')}</div>`)}</div><button class="btn ghost" onclick="noterProg();E.p.etapes.push('${lib[0]?.[0]}');modifie=true;vueProg()">Ajouter une séance</button>`}${pied('garderProg()',E.i>=0&&!fixe()?'oterProg()':'')}</section>`
 }
-function noterProg(){for(const k of ['titre','texte','objectif','lea','niveau','minutes','besoin'])E.p[k]=val(k)}
+function noterProg(){for(const k of ['titre','texte','objectif','lea','niveau','minutes','besoin'])E.p[k]=val(k);if(val('bientot'))E.p.bientot=true;else delete E.p.bientot}
 function garderProg(){
  noterProg();const b=copie(D.bibliotheque),p=E.p;if(!p.titre||!p.etapes.length)return dire('Il faut un titre et au moins une séance')
  if(new Set(p.etapes).size!==p.etapes.length)return dire('Une séance apparaît deux fois dans ce programme')

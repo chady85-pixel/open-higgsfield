@@ -102,7 +102,7 @@ function selection(){
  const [z,t,g]=filters
  return many(P.days.filter(d=>(!z||groups[d.n-1]===z)&&(!t||(minutesEtape('jour:'+d.n)===15?1:2)===t)&&(!g||d.tools.join(' ').includes(outils[g].toUpperCase()))),d=>{
   const r='jour:'+d.n,ok=accessible(r)&&unlocked(d.n)
-  return `<a class="exo ${ok?'':'ferme'}" href="#${ok?'jour/'+d.n:'programme/mobilite28'}">${vignette({photo:d.images[0]})}<span><b>${d.title}</b><small>Jour ${d.n} · ${minutesEtape(r)} min · ${state.done.includes(d.n)?'Terminée':ok?'Ouverte':jourPret(d.n)?'À débloquer':'Bientôt'}</small></span>${symbol(ok?'next':'lock',18)}</a>`
+  return `<a class="exo ${ok?'':'ferme'}" href="#${ok?'jour/'+d.n:'programme/mobilite28'}">${vignette({photo:ANCIENNES_DEMOS?d.images[0]:'lea/mobilite.jpg'})}<span><b>${d.title}</b><small>Jour ${d.n} · ${minutesEtape(r)} min · ${state.done.includes(d.n)?'Terminée':ok?'Ouverte':jourPret(d.n)?'À débloquer':'Bientôt'}</small></span>${symbol(ok?'next':'lock',18)}</a>`
  })||'<p>Aucune séance pour ces filtres.</p>'
 }
 function library(){
@@ -125,7 +125,7 @@ function render(){
  let lancer=null
  if(!path&&!localStorage.getItem('mf-welcome'))path='bienvenue'
  // Une étape encore fermée renvoie à son chemin, jamais à une page vide.
- if(['jour','fin','seance'].includes(path)&&!jourOk){path=day>=1&&day<=28?'programme':'accueil';id=day<=7?'decouverte':'mobilite28'}
+ if(['jour','fin','seance'].includes(path)&&!jourOk){path=day>=1&&day<=28?'programme':'accueil';id='mobilite28'}
  else if(['fiche','bilan','entrainement'].includes(path)&&!seOk){id=s&&programmeDe(id)?.id;path=id?'programme':'programmes'}
  else if(path==='reprendre'){if(point&&(jourOk||seOk))lancer=[jourOk?day:id,point.gear,point];else path='accueil'}
  if(path==='seance')lancer=[day]

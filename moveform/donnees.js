@@ -38,21 +38,34 @@ const studioLog=()=>lire('mf-studio-done',{})
 
 // ---------- Exercices, séances et programmes ----------
 let parNom={},catalogue={}
+// Les anciennes démonstrations montrent un autre mannequin : en attendant les vidéos de Léa, sa photo les remplace.
+// Passer à true pour les réafficher.
+const ANCIENNES_DEMOS=false
+const ancienne=f=>/^(prises|media)\//.test(f||'')
+const accessoiresDe=blocs=>[...new Set(blocs.flatMap(b=>B.exercices[b.ex].materiel))].filter(m=>m!=='tapis')
 function indexer(){
  parNom={};catalogue={}
  for(const [id,e] of Object.entries(B.exercices)){
-  e.id=id;for(const n of [e.nom,...(e.noms||[])])parNom[n]=e
+  e.id=id;if(!ANCIENNES_DEMOS){if(ancienne(e.photo))e.photo='lea/'+(e.lea||'mobilite')+'.jpg';if(ancienne(e.video))e.video=''}
+  for(const n of [e.nom,...(e.noms||[])])parNom[n]=e
  }
  for(const [id,s] of Object.entries({...B.seances,...contenuPlus})){
   const blocs=(s.blocs||[]).filter(b=>B.exercices[b.ex])
   const sec=blocs.reduce((t,b)=>t+((b.duree||(b.reps||0)*4)+(s.repos||0))*(b.cotes||1),0)*(s.tours||1)
-  catalogue[id]={...s,id,blocs,tours:s.tours||1,repos:s.repos||0,options:s.options||{},pret:blocs.length>0||!!s.pret,minutes:blocs.length?Math.max(1,Math.round(sec/60)):s.minutes||0}
+  // « Sans matériel » est proposé quand chaque exercice avec accessoire a sa version sans.
+  const avec=accessoiresDe(blocs),options={...(s.options||{})},sans=s.sans||{}
+  if(avec.length&&blocs.every(b=>accessoiresDe([b]).length===0||B.exercices[b.ex].sans||B.exercices[sans[b.ex]]))options.sans=Object.fromEntries(Object.entries(sans).filter(([,v])=>B.exercices[v]))
+  catalogue[id]={...s,id,blocs,avec,tours:s.tours||1,repos:s.repos||0,options,pret:blocs.length>0||!!s.pret,minutes:blocs.length?Math.max(1,Math.round(sec/60)):s.minutes||0}
  }
 }
 const fiche=e=>e?.fiche||parNom[e?.name]
 const programme=id=>B.programmes.find(p=>p.id===id)
 const estJour=r=>r.startsWith('jour:')
 const numJour=r=>+r.slice(5)
+// Les 7 jours gratuits : séances d1 à d7. Un jour déjà fait dans l'ancienne version reste acquis.
+const numLibre=r=>/^d[1-7]$/.test(r)?+r[1]:0
+const enJours=p=>estJour(p.etapes[0])||!!numLibre(p.etapes[0])
+const gearDefaut=id=>{const s=catalogue[id];return s?.options.sans&&!s.avec.every(m=>U.materiel.includes(m))?'sans':'base'}
 // Un jour de Mobilité 28 est jouable s'il a son contenu d'origine ou une séance « j8 », « j9 »… créée dans l'espace admin.
 const jourPret=n=>!!P.days[n-1]?.exercises.length||!!catalogue['j'+n]?.pret
 function unlocked(n){return n<=7||(droits.includes('mobilite28')&&(P.days[n-1]?.exercises.length>0||catalogue['j'+n]?.blocs.length>0))}
@@ -62,11 +75,11 @@ function routineUnlocked(id){
 }
 const etapePrete=r=>estJour(r)?jourPret(numJour(r)):!!catalogue[r]?.pret
 const etapeOuverte=r=>estJour(r)?unlocked(numJour(r)):routineUnlocked(r)
-const etapeFaite=r=>estJour(r)?state.done.includes(numJour(r)):!!studioLog()[r]
+const etapeFaite=r=>estJour(r)?state.done.includes(numJour(r)):!!studioLog()[r]||(numLibre(r)>0&&state.done.includes(numLibre(r)))
 const enPause=r=>!!checkpoints()[estJour(r)?numJour(r):r]
 const titreEtape=r=>estJour(r)?P.days[numJour(r)-1]?.title||'':catalogue[r]?.titre||''
 const minutesEtape=r=>estJour(r)?([7,14,21,27].includes(numJour(r))?20:15):catalogue[r]?.minutes||0
-const lienSeance=r=>estJour(r)?'seance/'+numJour(r):'entrainement/'+r+'/base'
+const lienSeance=r=>estJour(r)?'seance/'+numJour(r):'entrainement/'+r+'/'+gearDefaut(r)
 const lienFiche=r=>estJour(r)?'jour/'+numJour(r):'fiche/'+r
 // fait, encours, bientot (pas encore de contenu), pack (compris avec un pack), verrou
 // Séances courtes proposées sur l'accueil : toujours ouvertes, comme avant.
@@ -115,7 +128,7 @@ function badges(){
  return [
   ['Première séance',totalSeances()>=1],
   ['5 séances',totalSeances()>=5],
-  ['7 jours de mobilité',[1,2,3,4,5,6,7].every(n=>state.done.includes(n))],
+  ['7 jours de mobilité',[1,2,3,4,5,6,7].every(n=>etapeFaite('d'+n))],
   ['100 minutes bougées',minutesDe(U.journal)>=100],
   ['Première étape signée',Object.keys(state.signed).length>0],
   ...B.programmes.filter(p=>p.id!=='decouverte'&&p.etapes.length>1&&p.etapes.every(etapeFaite)).map(p=>[p.titre,true])

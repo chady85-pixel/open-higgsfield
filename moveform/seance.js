@@ -44,7 +44,7 @@ function circuit(s,g){
   const f=B.exercices[b.ex],n=b.cotes||1,tour=s.tours>1?'Tour '+t+' / '+s.tours:''
   for(let c=0;c<n;c++){
    const cote=n===2?['Gauche','Droite'][c]:''
-   q.push({group,fiche:f,name:f.nom,sec:b.duree||0,reps:b.duree?0:b.reps||f.reps||8,cote,label:[tour,cote?'Côté '+cote.toLowerCase():''].filter(Boolean).join(' · '),breathe:b.ex==='respiration'})
+   q.push({group,fiche:f,name:f.nom,sec:b.duree||0,reps:b.duree?0:b.reps||f.reps||8,cote,label:[tour,cote?'Côté '+cote.toLowerCase():''].filter(Boolean).join(' · '),breathe:['ex01','ex30'].includes(b.ex)})
   }
   group++
   if(s.repos)q.push({group:group++,name:'Récupération',sec:s.repos,label:tour,rest:true})
@@ -75,7 +75,7 @@ function start(n,gear='base',point=null){
  run={d,q,gear,i:Math.min(point?.i||0,q.length-1),skips:point?.skips||0,elapsed:point?.elapsed||0,paused:false,ref:jour?'jour:'+n:n}
  run.etapes=[...new Set(q.filter(e=>!e.rest).map(e=>e.group))]
  garderEcran();enter(point)
- if(!point)compter('seance-debut',run.ref),run.ref==='jour:1'&&compter('jour1-debut','',true)
+ if(!point)compter('seance-debut',run.ref),run.ref==='d1'&&compter('jour1-debut','',true)
 }
 const fmt=ms=>[Math.floor(Math.ceil(ms/1000)/60),Math.ceil(ms/1000)%60].map(v=>String(v).padStart(2,'0')).join(':')
 const duree=e=>(e.sec?e.sec*1000:(e.reps||0)*TEMPO)
@@ -118,6 +118,7 @@ function vueSeance(r,e){
    <div class="anneau"><svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="${R0}"/><circle class="avance" cx="50" cy="50" r="${R0}" stroke-dasharray="${CIRC}" stroke-dashoffset="${CIRC}"/></svg><div><b class="clock"></b><span id="phase"></span></div></div></div>
   <ul class="consignes">${many(cons,(c,i)=>`<li><span>${trait(picto[['pos','mvt','res'][i]]||picto.mvt)}</span>${esc(c)}</li>`)}</ul>
   ${f&&!e.rest?`<div class="variantes"><button onclick="variante('facile',this)" aria-pressed="false">Plus facile</button><button onclick="variante('intense',this)" aria-pressed="false">Plus intense</button></div><p class="variante" role="status" ${sensible?'':'hidden'}>${sensible?'Zone sensible pour toi. Commence en douceur : '+esc(f.facile):''}</p>`:''}
+  ${r.gear==='sans'&&f?.sans&&!e.rest?`<p class="sansmat"><b>Sans matériel.</b> ${esc(f.sans)}</p>`:''}
   ${e.measure?'<button class="btn ghost" onclick="measureNow()">Mesure ta mobilité</button>':''}
   ${!duree(e)?`<button id="count" class="btn terre" onclick="valider()">${e.tour?'Tour terminé':e.release?'Relâchement terminé':'Continuer'}</button>`:''}
   <div class="controls"><button class="rond grand" aria-label="Revenir 10 secondes en arrière" onclick="reculer()">${symbol('retour')}<small>10 s</small></button><button id="pause" class="btn" onclick="pauseRun()"></button><button class="btn ghost" onclick="skip()">${r.i===r.q.length-1?'Terminer':'Suivant'} ${symbol('next')}</button></div>
@@ -125,6 +126,7 @@ function vueSeance(r,e){
   <ol class="parcours-seance">${many(r.etapes,(g,i)=>{
    const x=r.q.find(e=>e.group===g),etat=i<pos?'fait':i===pos?'encours':'verrou'
    return `<li class="${etat}" ${etat==='encours'?'aria-current="step"':''}>${vignette(x.fiche)}<em>${etat==='fait'?symbol('check',15):etat==='verrou'?symbol('lock',14):''}</em><b>${i+1}. ${esc(x.fiche?.nom||x.name)}</b><span>${dureeGroupe(r.q,g)}</span></li>`})}</ol>
+  <button class="btn ghost" onclick="finirMaintenant()">J’ai terminé</button>
   <button class="link" onclick="sessionHelp()"><span>Jamais dans la douleur</span><i>→</i></button>
  </div>
  <button class="nuit" onclick="modeAudio(false)" aria-label="Quitter le mode audio"><span class="clock2"></span><b>${esc(nom)}</b><small>Mode audio · touche l’écran pour revenir</small></button></article>`
@@ -211,6 +213,7 @@ function quit(){
  popup(`<h3>On fait une pause ?</h3><p>Ta place est gardée. On reprend quand tu veux.</p><a class="btn" href="#${lienFiche(r.ref)}">Quitter et garder ma place</a><button class="btn terre" onclick="terminer()">J’ai terminé</button>`,'Continuer la séance')
  dialog.onclose=()=>{dialog.onclose=null;if(screen==='seance'&&run.paused)pauseRun()}
 }
+function finirMaintenant(){if(!run.paused)pauseRun();run.i=run.q.length;enter()}
 function terminer(){dialog.onclose=null;dialog.close();if(!run.paused)pauseRun();run.i=run.q.length;enter()}
 function sessionHelp(){hold();popup(safety())}
 function measureNow(){hold();popup(measure());diff()}
@@ -249,7 +252,7 @@ function guideMove(prec){
   return
  }
  const f=e.fiche
- dire([f?.nom||e.name,e.cote?'Côté '+e.cote.toLowerCase():'',...(f?.consignes||[]).map(x=>x.replace(/\.$/,'')),e.reps&&!e.sec?e.reps+' répétitions, lentement':''].filter(Boolean).join('. ')+'.')
+ dire([f?.nom||e.name,e.cote?'Côté '+e.cote.toLowerCase():'',...(run.gear==='sans'&&f?.sans?[f.sans]:f?.consignes||[]).map(x=>x.replace(/\.$/,'')),e.reps&&!e.sec?e.reps+' répétitions, lentement':''].filter(Boolean).join('. ')+'.')
 }
 function voiceMenu(){
  hold();const on=voixActive()

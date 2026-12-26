@@ -34,7 +34,7 @@ function repondre(n,k,b){
 }
 function resultat(){
  const conseil=B.programmes.find(p=>p.objectif===U.objectif&&p.id!=='decouverte'&&prochaine(p)>=0)
- return `<section>${lea('bienvenue','Léa, souriante, dans son salon')}<h1>Ton point de <em>départ</em></h1><p>On commence par les 7 jours de mobilité : gratuits, sans compte. ${conseil?'Ensuite, je te conseille <b>'+esc(conseil.titre)+'</b>.':''}</p><label>Ton prénom (facultatif)<input autocomplete="given-name" maxlength="30" value="${esc(U.prenom)}" oninput="U.prenom=this.value.trim();saveU()"></label><a class="btn" href="#seance/1" onclick="U.actif='decouverte';saveU()">Commencer le jour 1 ${symbol('next')}</a><a class="link centre" href="#accueil">Voir l’accueil d’abord</a><p class="muted petit">Tes réponses sont enregistrées sur cet appareil. <a href="#confidentialite">Tes données</a></p></section>`
+ return `<section>${lea('bienvenue','Léa, souriante, dans son salon')}<h1>Ton point de <em>départ</em></h1><p>On commence par les 7 jours de mobilité : gratuits, sans compte. ${conseil?'Ensuite, je te conseille <b>'+esc(conseil.titre)+'</b>.':''}</p><label>Ton prénom (facultatif)<input autocomplete="given-name" maxlength="30" value="${esc(U.prenom)}" oninput="U.prenom=this.value.trim();saveU()"></label><a class="btn" href="#${lienSeance('d1')}" onclick="U.actif='decouverte';saveU()">Commencer le jour 1 ${symbol('next')}</a><a class="link centre" href="#accueil">Voir l’accueil d’abord</a><p class="muted petit">Tes réponses sont enregistrées sur cet appareil. <a href="#confidentialite">Tes données</a></p></section>`
 }
 
 // ---------- Aujourd'hui ----------
@@ -50,8 +50,9 @@ function accueil(){
  return `<section class="aujourdhui">${promesse}<h1>${h<18&&h>4?'Bonjour':'Bonsoir'}${U.prenom?' <em>'+esc(U.prenom)+'</em>':''}</h1>
  <p class="serie">${s?`<b>${s} jour${s>1?'s':''} de suite.</b> Continue à ton rythme.`:totalSeances()?'On reprend quand tu veux.':'Ta première séance t’attend, sans pression.'}</p>
  ${resumeCard()}
- ${r?`<article class="hero"><a href="#programme/${p.id}">${lea(p.lea)}</a><div><p class="sur">Ta séance du jour</p><h2>${esc(titreEtape(r))}</h2><p class="faits">${symbol('time',17)} ${minutesEtape(r)} min <i></i> ${esc(p.niveau)}</p><p class="faits">${esc(p.besoin.split('.')[0])}</p><a class="btn" href="#${lienSeance(r)}">Commencer ${symbol('next')}</a><a class="fine" href="#programme/${p.id}"><span>${esc(p.titre)} · étape ${i+1} sur ${p.etapes.length}</span><span class="bar"><span style="width:${100*faites(p)/p.etapes.length}%"></span></span></a></div></article>`:
+ ${r?`<article class="hero"><a href="#programme/${p.id}">${lea(p.lea)}</a><div><p class="sur">Ta séance du jour</p><h2>${esc(titreEtape(r))}</h2><p class="faits">${symbol('time',17)} ${minutesEtape(r)} min <i></i> ${esc(p.niveau)}</p><p class="faits">${esc(p.besoin.split('.')[0])}</p><a class="btn" href="#${lienSeance(r)}">Commencer ${symbol('next')}</a><a class="fine" href="#programme/${p.id}"><span>${esc(p.titre)} · ${enJours(p)?'jour':'étape'} ${i+1} sur ${p.etapes.length}</span><span class="bar"><span style="width:${100*faites(p)/p.etapes.length}%"></span></span></a></div></article>`:
  `<article class="hero">${lea('respiration')}<div><h2>Tu as tout parcouru</h2><p>Tes séances restent ouvertes. Refais celle qui te plaît.</p><a class="btn" href="#programmes">Choisir une séance</a></div></article>`}
+ ${r?`<h2>Ton <em>chemin</em></h2><ol class="chemin mini">${many([i-1,i,i+1].filter(j=>j>=0&&j<p.etapes.length),j=>noeud(p,j))}</ol>`:''}
  <h2>Un moment <em>court</em></h2><div class="courts">${many(raccourcis,([id,t,d,l])=>`<a href="#fiche/${id}">${lea(l,'')}<b>${t}</b><span>${d}</span></a>`)}</div>
  ${!U.objectif?`<a class="resume" href="#debut/1"><span><small>Une minute</small>Personnaliser mes séances</span>${symbol('next')}</a>`:''}
  ${link('exercices','Tous les exercices','Avec leurs variantes douces')}${link('securite','Méthode et sécurité')}</section>`
@@ -60,7 +61,7 @@ function accueil(){
 // ---------- Programmes et chemin ----------
 function carteProgramme(p){
  const n=p.etapes.length,f=faites(p),prets=p.etapes.filter(etapePrete).length
- return `<a class="prog" href="#programme/${p.id}">${lea(p.lea,'Léa · '+p.titre)}<div><h3>${esc(p.titre)}</h3><p>${esc(p.texte)}</p><p class="faits">${n} ${estJour(p.etapes[0])?'jours':'étapes'} <i></i> ${esc(p.minutes)} min <i></i> ${esc(p.niveau)}</p><p class="faits">${esc(p.besoin)}</p>${f?`<span class="bar"><span style="width:${100*f/n}%"></span></span>`:''}<p class="petit muted">${f?f+' sur '+n+' terminées':p.id==='decouverte'?'Gratuit en entier':'Première séance gratuite'}${prets<n?' · '+(n-prets)+' à venir':''}</p></div></a>`
+ return `<a class="prog" href="#programme/${p.id}">${lea(p.lea,'Léa · '+p.titre)}<div><h3>${esc(p.titre)}</h3><p>${esc(p.texte)}</p><p class="faits">${n} ${enJours(p)?'jours':'étapes'} <i></i> ${esc(p.minutes)} min <i></i> ${esc(p.niveau)}</p><p class="faits">${esc(p.besoin)}</p>${f?`<span class="bar"><span style="width:${100*f/n}%"></span></span>`:''}<p class="petit muted">${f?f+' sur '+n+' terminées':p.id==='decouverte'?'Gratuit en entier':p.id==='mobilite28'?'7 premiers jours gratuits':'Première séance gratuite'}${prets<n?' · '+(n-prets)+' à venir':''}</p>${p.bientot?'<span class="etat">Programme complet : arrive bientôt</span>':p.id==='decouverte'?'<span class="etat gratuit">Gratuit</span>':''}</div></a>`
 }
 function programmes(){
  return `<section><h1>Tes <em>programmes</em></h1><p>Choisis ce qui te ferait du bien. Léa s’occupe du reste.</p>${many(Object.entries(objectifs),([k,[t,d]])=>{const l=B.programmes.filter(p=>p.objectif===k);return l.length?`<div class="groupe"><h2>${t}</h2>${many(l,carteProgramme)}</div>`:''})}
@@ -69,15 +70,15 @@ function programmes(){
 }
 function noeud(p,i,forcer){
  const r=p.etapes[i],brut=etatEtape(p,i),e=forcer||(brut==='encours'&&i!==prochaine(p)?'ouvert':brut),ouvre=['fait','encours','ouvert'].includes(e)
- const txt={fait:'Terminée · tu peux la refaire',encours:'À toi de jouer',ouvert:'Ouverte · quand tu veux',verrou:'S’ouvre après l’étape précédente',pack:'Comprise avec un pack',bientot:'Arrive bientôt'}[e]
- return `<li class="${e}" data-i="${i}"><span class="point">${e==='fait'?'<svg viewBox="0 0 24 24" class="coche"><path d="M5 12.500l4.500 4.500L19 7.500" pathLength="1"/></svg>':['encours','ouvert'].includes(e)?i+1:symbol('lock',16)}</span><${ouvre?`a href="#${lienFiche(r)}"`:'div'} class="etape"><small>${estJour(r)?'Jour '+numJour(r):'Étape '+(i+1)} · ${minutesEtape(r)} min</small><b>${esc(titreEtape(r))}</b><span>${txt}</span></${ouvre?'a':'div'}></li>`
+ const txt={fait:'Terminée · tu peux la refaire',encours:'À toi de jouer',ouvert:'Ouverte · quand tu veux',verrou:'S’ouvre après l’étape précédente',pack:p.bientot?'Arrive bientôt':'Comprise avec un pack',bientot:'Arrive bientôt'}[e]
+ return `<li class="${e}" data-i="${i}"><span class="point">${e==='fait'?'<svg viewBox="0 0 24 24" class="coche"><path d="M5 12.500l4.500 4.500L19 7.500" pathLength="1"/></svg>':['encours','ouvert'].includes(e)?i+1:symbol('lock',16)}</span><${ouvre?`a href="#${lienFiche(r)}"`:'div'} class="etape"><small>${enJours(p)?'Jour '+(estJour(r)?numJour(r):i+1):'Étape '+(i+1)} · ${minutesEtape(r)} min</small><b>${esc(titreEtape(r))}</b><span>${txt}</span></${ouvre?'a':'div'}></li>`
 }
 const packDe=p=>boutique.packs.find(k=>k.visible!==false&&k.programmes.includes(p.id))
 // « débloque » n'est affiché que si le compte fonctionne et si le programme est complet.
 function phrasePack(k){
  const l=k.programmes.map(programme).filter(Boolean);if(!l.length)return ''
  const noms=l.map(p=>p.titre).join(' et ')
- return comptes&&l.every(complet)?`Ce pack débloque le programme ${noms} complet.`:`Relié au programme ${noms} de l’application.`
+ return comptes&&l.every(p=>complet(p)&&!p.bientot)?`Ce pack débloque le programme ${noms} complet.`:`Relié au programme ${noms} de l’application.`
 }
 function chemin(id){
  const p=programme(id);if(!p)return programmes()
@@ -85,20 +86,21 @@ function chemin(id){
  return `<section>${lea(p.lea,'Léa · '+p.titre)}<h1>${esc(p.titre)}</h1><p>${esc(p.texte)}</p><p class="faits">${symbol('time',17)} ${esc(p.minutes)} min par séance <i></i> ${esc(p.niveau)}</p><p class="faits">${esc(p.besoin)}</p>
  ${i>=0?`<a class="btn" href="#${lienSeance(p.etapes[i])}" onclick="U.actif='${p.id}';saveU()">${faites(p)?'Continuer':'Commencer'} ${symbol('next')}</a>`:programmeFini(p)?btn('termine/'+p.id,'Voir mon bilan'):''}
  <ol class="chemin">${many(p.etapes,(r,j)=>(estJour(r)&&p.etapes.length>7&&(numJour(r)-1)%7===0?`<li class="semaine"><h3>Semaine ${(numJour(r)-1)/7+1} · ${esc(P.weeks[(numJour(r)-1)/7].name)}</h3></li>`:'')+noeud(p,j))}</ol>
- ${reste&&k?`<div class="card"><p>${phrasePack(k)}</p>${btn('pack/'+k.id,'Voir le '+esc(k.nom),'ghost')}</div>`:''}</section>`
+ ${reste&&k&&!p.bientot?`<div class="card"><p>${phrasePack(k)}</p>${btn('pack/'+k.id,'Voir le '+esc(k.nom),'ghost')}</div>`:''}</section>`
 }
 
 // ---------- Fiche d'une séance ----------
 function setupRoutine(id,g){
- const s=catalogue[id],point=checkpoints()[id];g=anciensMateriels[g]||g||anciensMateriels[point?.gear]||point?.gear||'base'
+ const s=catalogue[id],point=checkpoints()[id];g=anciensMateriels[g]||g||anciensMateriels[point?.gear]||point?.gear||gearDefaut(id)
  if(!s.options[g])g='base'
  return `<section>${lea(s.lea||programmeDe(id)?.lea||'bienvenue')}<h1>${esc(s.titre)}</h1><p class="faits">${symbol('time',17)} ${s.minutes} min <i></i> ${s.blocs.length} exercices${s.tours>1?' <i></i> '+s.tours+' tours':''}</p>
- ${Object.keys(s.options).length?`<h3>Ton matériel</h3><div class="gears">${many(['base',...Object.keys(s.options)],k=>`<button aria-pressed="${g===k}" onclick="main.innerHTML=setupRoutine('${id}','${k}')">${k==='base'?'Sans matériel':esc(nomMat(k))}</button>`)}</div>`:''}
+ ${Object.keys(s.options).length?`<h3>Ton matériel</h3><div class="gears">${many(['base',...Object.keys(s.options)],k=>`<button aria-pressed="${g===k}" onclick="main.innerHTML=setupRoutine('${id}','${k}')">${k==='sans'||k==='base'&&!s.avec.length?'Sans matériel':k==='base'?'Avec '+esc(s.avec.map(nomMat).join(' et ').toLowerCase()):esc(nomMat(k))}</button>`)}</div>`:''}
+ ${s.avec.length&&g!=='sans'||s.blocs.some(b=>B.exercices[b.ex].materiel.includes('tapis'))?`<p class="faits">À prévoir : ${esc([s.blocs.some(b=>B.exercices[b.ex].materiel.includes('tapis'))?'tapis ou couverture':'',...(g==='sans'?[]:s.avec.map(m=>nomMat(m).toLowerCase()))].filter(Boolean).join(', '))}</p>`:''}
  ${point&&(anciensMateriels[point.gear]||point.gear)===g?btn('reprendre/'+id,'Reprendre ma séance')+btn('entrainement/'+id+'/'+g,'Repartir du début','ghost'):btn('entrainement/'+id+'/'+g,'Commencer '+symbol('next'))}
  <div class="liste">${many(variation(s,g),b=>ligneExo(b.ex,b.duree?b.duree+' s'+(b.cotes===2?' par côté':''):(b.reps||'')+' répétitions'))}</div>
  <button class="btn ghost" onclick="lastSummary=null;location.hash='bilan/${id}'">J’ai terminé</button>${link('securite','Méthode et sécurité')}</section>`
 }
-const dose=e=>e.duree?(e.duree>=60?Math.round(e.duree/60)+' min':e.duree+' s'):e.reps+' répétitions'
+const dose=e=>e.duree?(e.duree>=60&&e.duree%60===0?e.duree/60+' min':e.duree+' s'):e.reps+' répétitions'
 function ligneExo(id,d){
  const e=B.exercices[id];return e?`<a class="exo" href="#exercice/${id}">${vignette(e)}<span><b>${esc(e.nom)}</b><small>${esc(d||dose(e))} · ${esc(e.zones.join(', '))}</small></span>${symbol('next',18)}</a>`:''
 }
@@ -119,12 +121,12 @@ function exercice(id){
  return `<section><div class="ecran fixe ${fondNoir(e.photo)}"><img src="${esc(e.photo)}" alt="Démonstration : ${esc(e.nom)}">${e.video?`<video class="prete" playsinline muted loop ${calme()?'controls':'autoplay'} src="${esc(e.video)}" onerror="this.remove()"></video>`:''}</div><h1>${esc(e.nom)}</h1><p class="faits">${dose(e)} <i></i> ${esc(e.niveau)}</p><p class="faits">${esc(e.zones.join(', '))}</p>
  <ul class="consignes">${many(e.consignes,(c,i)=>`<li><span>${trait(picto[['pos','mvt','res'][i]]||picto.mvt)}</span>${esc(c)}</li>`)}</ul>
  <div class="deux"><div class="card"><h3>Plus facile</h3><p>${esc(e.facile)}</p></div><div class="card"><h3>Plus intense</h3><p>${esc(e.intense)}</p></div></div>
- <h3>Matériel</h3>${e.materiel.length?`<div class="mats">${many(e.materiel,m=>`<div>${['haltères','barre'].includes(m)?'':`<img src="boutique/${esc(m)}.jpg" alt="" onerror="this.remove()">`}<span>${esc(nomMat(m))}${m==='tapis'?' (confort)':''}</span></div>`)}</div>`:'<p>Aucun.</p>'}
+ ${e.sans?`<div class="card"><h3>Sans matériel</h3><p>${esc(e.sans)}</p></div>`:''}<h3>Matériel</h3>${e.materiel.length?`<div class="mats">${many(e.materiel,m=>`<div>${['haltères','barre'].includes(m)?'':`<img src="boutique/${esc(m)}.jpg" alt="" onerror="this.remove()">`}<span>${esc(nomMat(m))}${m==='tapis'?' (confort)':''}</span></div>`)}</div>`:'<p>Aucun.</p>'}
  ${link('exercices','Tous les exercices')}</section>`
 }
 
 // ---------- Fin de séance ----------
-const ressentis=[['doux','Facile'],['bien','Juste bien'],['dur','Exigeant']]
+const ressentis=[['bien','Bien'],['moyen','Moyen'],['dur','Difficile']]
 let validee=null
 function fin(ref){
  validee=null
@@ -151,6 +153,7 @@ function noter(ref,k){
  if(i>=0)h+=`<ol class="chemin deblocage">${noeud(p,i,'fait')}${j>=0?noeud(p,j,'encours'):i+1<p.etapes.length?noeud(p,i+1):''}</ol>`
  if(fini)h+=btn('termine/'+p.id,'Voir mon bilan '+symbol('next'))
  else if(j>=0)h+=`<p class="centre">${ouvre?'L’étape suivante est ouverte.':'La suite est prête.'}</p>${btn(lienSeance(p.etapes[j]),'Enchaîner '+symbol('next'))}`
+ if(numLibre(ref))compter('jour-fini',numLibre(ref),true)
  if(estJour(ref)&&numJour(ref)%7===0)h+=link('etape/'+numJour(ref)/7,'Mes repères de la semaine','Cinq observations à cocher')
  h+=btn('accueil','C’est tout pour aujourd’hui','ghost')
  // Installation et compte : seulement une fois la première séance terminée.
@@ -161,7 +164,7 @@ function noter(ref,k){
 }
 function packDoux(ref){
  if(estJour(ref))return ''
- const s=catalogue[ref],manque=Object.keys(s.options).filter(m=>!U.materiel.includes(m))
+ const s=catalogue[ref],manque=[...Object.keys(s.options),...s.avec].filter(m=>!U.materiel.includes(m))
  const k=boutique.packs.find(k=>k.visible!==false&&k.programmes.includes(programmeDe(ref)?.id)&&k.materiel.some(m=>manque.includes(m)))
  if(!k||U.packVu[k.id])return ''
  U.packVu[k.id]=1;saveU()
@@ -175,7 +178,7 @@ function cartesApresSeance(){
 function bilanProgramme(id){
  const p=programme(id);if(!p)return programmes()
  const l=U.journal.filter(x=>p.etapes.includes(x.id)),s=suggestion(p)
- return `<section class="fin">${lea('bravo','Léa, assise en tailleur, respire calmement')}<h1>${esc(p.titre)}, <em>terminé.</em></h1><div class="badge gagne">${symbol('check',26)}<b>${esc(p.titre)}</b></div><div class="chiffres"><div><b>${faites(p)}</b>étapes validées</div><div><b>${l.length||faites(p)}</b>séances</div><div><b>${minutesDe(l)}</b>minutes</div></div>${p.id==='decouverte'?'<p>Une semaine complète, chez toi. Prends un instant pour sentir ce qui a changé.</p>'+link('etape/1','Mes repères de la semaine')+link('mesures','Reprendre mes mesures'):''}${s?`<h2>Et maintenant ?</h2>${carteProgramme(s)}`:''}${btn('accueil','Retour à l’accueil','ghost')}</section>`
+ return `<section class="fin">${lea('bravo','Léa, assise en tailleur, respire calmement')}<h1>${esc(p.titre)}, <em>terminé.</em></h1><div class="badge gagne">${symbol('check',26)}<b>${esc(p.titre)}</b></div><div class="chiffres"><div><b>${faites(p)}</b>étapes validées</div><div><b>${l.length||faites(p)}</b>séances</div><div><b>${minutesDe(l)}</b>minutes</div></div>${p.id==='decouverte'?'<p>Une semaine complète, chez toi. Prends un instant pour sentir ce qui a changé.</p>'+link('mesures','Reprendre mes mesures'):''}${s?`<h2>Et maintenant ?</h2>${carteProgramme(s)}`:''}${btn('accueil','Retour à l’accueil','ghost')}</section>`
 }
 
 // ---------- Progression ----------
@@ -196,7 +199,7 @@ function progression(){
 // ---------- Boutique ----------
 const prixPack=(k,t)=>{const v=k.variantes.find(v=>String(v.id)===String(t));return v?.prix??k.prix}
 function boutiquePage(){
- return `<section><img class="lea pose-salon" src="lea/salon.jpg" alt="Accessoires de Pilates rangés dans un panier, au salon"><h1>La <em>boutique</em></h1><p>Aucun accessoire n’est nécessaire pour suivre tes séances. Ceux-ci les prolongent.</p><div class="packs">${many(boutique.packs.filter(k=>k.visible!==false),k=>`<a class="pack" href="#pack/${k.id}"><img src="${esc(k.image)}" alt="${esc(k.nom)}" loading="lazy"><div><h3>${esc(k.nom)}</h3><p class="petit muted">${esc(k.materiel.map(nomMat).join(', '))}${k.pdf?', programme PDF':''}</p><b class="prix">${euros(k.prix)}</b></div></a>`)}</div><ul class="conditions">${many(conditions,c=>`<li>${symbol('check',18)}${c}</li>`)}</ul></section>`
+ return `<section><img class="lea pose-salon" src="lea/salon.jpg" alt="Accessoires de Pilates rangés dans un panier, au salon"><h1>La <em>boutique</em></h1><p>Aucun accessoire n’est nécessaire pour suivre tes séances. Ceux-ci les prolongent.</p><div class="packs">${many(boutique.packs.filter(k=>k.visible!==false),k=>`<a class="pack" href="#pack/${k.id}"><img src="${esc(k.image)}" alt="${esc(k.nom)}" loading="lazy"><div><h3>${esc(k.nom)}</h3><p class="petit muted">${esc(k.materiel.map(nomMat).join(', '))}${k.pdf?', programme PDF':''}</p><b class="prix">${euros(k.prix)}</b></div></a>`)}</div><ul class="conditions">${many(conditions,c=>`<li>${symbol('check',18)}${c}</li>`)}</ul><a class="link" href="https://moveform.fr"><span>Aller sur moveform.fr<span class="muted">La boutique en ligne</span></span><i>→</i></a></section>`
 }
 function pack(id){
  const k=boutique.packs.find(x=>x.id===id&&x.visible!==false);if(!k)return boutiquePage()
@@ -240,6 +243,7 @@ function profil(){
  <h3>Zones à ménager</h3><p class="petit muted">Reste sur ce téléphone.</p>${puces('zones',zonesCorps.map(z=>[z,z]))}
  <h3>Ton rappel</h3><p class="petit muted">Un seul par jour, à ton heure, dans l’agenda de ton téléphone.</p><div class="deux"><label>Heure<input type="time" value="${esc(U.rappel||'18:00')}" onchange="U.rappel=this.value;saveU()"></label><button class="btn ghost" onclick="rappel()">Ajouter à mon agenda</button></div>
  <h3>Plus</h3>${link('horsligne','Téléchargements','Tes séances sans connexion')}${comptes&&compte?link('commandes','Mes commandes'):`<a class="link" href="https://account.moveform.fr" onclick="compter('clic-boutique','commandes')"><span>Mes commandes<span class="muted">Sur moveform.fr</span></span><i>→</i></a>`}
+ <a class="link" href="https://moveform.fr"><span>Aller sur moveform.fr<span class="muted">La boutique en ligne</span></span><i>→</i></a>
  ${installee()?'':`<button class="link" onclick="installer()"><span>Installer l’application</span><i>→</i></button>`}
  <button class="link" onclick="voiceMenu()"><span>La voix de Léa</span><i>→</i></button>${link('securite','Méthode et sécurité')}${link('confidentialite','Tes données')}<a class="link" href="mailto:moveform.commercial85@outlook.com"><span>Aide et contact<span class="muted">moveform.commercial85@outlook.com</span></span><i>→</i></a>
  ${compte?'<button class="link" onclick="deconnexion()"><span>Me déconnecter</span></button>':''}<p class="petit muted">MOVEFORM propose un entretien général. L’application ne remplace pas un avis médical.</p></section>`

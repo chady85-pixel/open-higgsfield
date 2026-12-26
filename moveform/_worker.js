@@ -201,7 +201,7 @@ async function admin(r,env,chemin){
   const [{n:inscrits}]=await q('SELECT COUNT(*) n FROM utilisateurs')
   const parMail={};for(const a of ac)if(a.email)(parMail[a.email]||=[]).push(a)
   return json({bibliotheque:bib,boutique:bout,jours:jours.days.map(d=>({titre:d.title,pret:d.exercises.length>0})),compteurs:co,inscrits,achatsApp:ac.filter(a=>a.source==='application'&&!a.annule).length,achats:ac.filter(a=>!a.annule).length,
-   utilisateurs:us.map(u=>{const d=JSON.parse(u.donnees||'{}'),j=d.suivi?.journal||[];return {email:u.email,cree:u.cree,vu:u.vu,prenom:d.suivi?.prenom||'',jours:d.state?.done||[],seances:j.length,minutes:Math.round(j.reduce((t,x)=>t+(x.ms||0),0)/6e4),droits:droits(parMail[u.email]||[],bout)}}),
+   utilisateurs:us.map(u=>{const d=JSON.parse(u.donnees||'{}'),j=d.suivi?.journal||[];return {email:u.email,cree:u.cree,vu:u.vu,prenom:d.suivi?.prenom||'',jours:[...new Set([...(d.state?.done||[]),...Object.keys(d.studio||{}).filter(k=>/^d[1-7]$/.test(k)).map(k=>+k[1])])],seances:j.length,minutes:Math.round(j.reduce((t,x)=>t+(x.ms||0),0)/6e4),droits:droits(parMail[u.email]||[],bout)}}),
    medias:!!env.MEDIAS,connexion:!!(env.SHOPIFY_CLIENT_ID&&env.SHOPIFY_CLIENT_SECRET),webhook:!!env.SHOPIFY_WEBHOOK_SECRET})
  }
  const c=/^contenu\/(bibliotheque|boutique)$/.exec(chemin)

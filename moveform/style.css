@@ -136,3 +136,6 @@ html[data-sens=arriere]{--s:18px;--e:-18px}
 @media(min-width:700px){.packs,.courts{grid-template-columns:repeat(2,1fr)}.courts{grid-auto-flow:row;grid-template-columns:repeat(3,1fr)}.badges{grid-template-columns:repeat(3,1fr)}}
 @media(max-width:359px){.deux,.choix.multi{grid-template-columns:1fr}section{padding-inline:16px}.anneau{width:88px;height:88px}.controls .btn{font-size:15px}}
 @media(prefers-reduced-motion:reduce){*,::before,::after,::view-transition-old(root),::view-transition-new(root){animation:none!important;transition:none!important}}
+.etat{display:inline-block;margin-top:6px;padding:5px 12px;border-radius:99px;background:var(--beige);font-size:14px;font-weight:600}.etat.gratuit{background:var(--sauge);color:#fff}.sansmat{background:var(--beige);border-radius:16px;padding:12px 16px;margin:0 0 14px}
+.vig img[src*="lea/"]{object-position:50% 45%}.ecran>img[src*="lea/"]{object-position:50% 60%}.vig img[src*="mobilite"],.ecran>img[src*="mobilite"]{object-position:50% 18%}.vig img[src*="recuperation"],.ecran>img[src*="recuperation"]{object-position:50% 92%}.vig img[src*="force"],.ecran>img[src*="force"]{object-position:50% 35%}
+.btn:not(.court){min-height:56px}

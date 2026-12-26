@@ -1,6 +1,656 @@
 {
  "version": 1,
  "exercices": {
+  "ex01": {
+   "nom": "Respiration ventrale",
+   "lea": "respiration",
+   "photo": "lea/respiration.jpg",
+   "video": "",
+   "duree": 60,
+   "materiel": [],
+   "zones": [
+    "centre"
+   ],
+   "niveau": "débutant",
+   "consignes": [
+    "Inspire par le nez en gonflant le ventre.",
+    "Expire lentement par la bouche.",
+    "Relâche les épaules."
+   ],
+   "facile": "Assis sur une chaise.",
+   "intense": "Expiration plus longue que l’inspiration.",
+   "noms": [
+    "Respiration abdominale",
+    "Respiration abdominale",
+    "Respiration abdominale guidée — inspire 4 temps par le nez, expire 6 temps, sans forcer"
+   ]
+  },
+  "ex02": {
+   "nom": "Chat-vache",
+   "lea": "pilates",
+   "photo": "lea/pilates.jpg",
+   "video": "",
+   "duree": 60,
+   "materiel": [
+    "tapis"
+   ],
+   "zones": [
+    "dos"
+   ],
+   "niveau": "débutant",
+   "consignes": [
+    "À quatre pattes, arrondis le dos en expirant.",
+    "Creuse doucement en inspirant.",
+    "Garde un mouvement lent."
+   ],
+   "facile": "Amplitude réduite.",
+   "intense": "Pause de 3 s à chaque extrémité.",
+   "noms": [
+    "Dos rond, dos creux",
+    "Chat-vache"
+   ]
+  },
+  "ex03": {
+   "nom": "Rotations de tête douces",
+   "lea": "mobilite",
+   "photo": "lea/mobilite.jpg",
+   "video": "",
+   "duree": 45,
+   "materiel": [],
+   "zones": [
+    "nuque"
+   ],
+   "niveau": "débutant",
+   "consignes": [
+    "Tourne lentement la tête à droite, puis à gauche.",
+    "Garde les épaules basses.",
+    "Va sans forcer."
+   ],
+   "facile": "Petite amplitude.",
+   "intense": "Ajoute une inclinaison latérale."
+  },
+  "ex04": {
+   "nom": "Cercles d’épaules",
+   "lea": "mobilite",
+   "photo": "lea/mobilite.jpg",
+   "video": "",
+   "duree": 45,
+   "materiel": [],
+   "zones": [
+    "épaules"
+   ],
+   "niveau": "débutant",
+   "consignes": [
+    "Fais de grands cercles lents vers l’arrière.",
+    "Puis vers l’avant.",
+    "Respire."
+   ],
+   "facile": "Petits cercles.",
+   "intense": "Bras tendus."
+  },
+  "ex05": {
+   "nom": "Ouverture de poitrine",
+   "lea": "mobilite",
+   "photo": "lea/mobilite.jpg",
+   "video": "",
+   "duree": 60,
+   "materiel": [],
+   "zones": [
+    "épaules"
+   ],
+   "niveau": "débutant",
+   "consignes": [
+    "Mains derrière le dos, ou sangle tenue large.",
+    "Ouvre la poitrine.",
+    "Lève doucement le menton."
+   ],
+   "facile": "Mains sur les hanches.",
+   "intense": "Sangle plus serrée."
+  },
+  "ex06": {
+   "nom": "Essuie-glaces allongé",
+   "lea": "recuperation",
+   "photo": "lea/recuperation.jpg",
+   "video": "",
+   "duree": 60,
+   "materiel": [
+    "tapis"
+   ],
+   "zones": [
+    "hanches",
+    "dos"
+   ],
+   "niveau": "débutant",
+   "consignes": [
+    "Allonge-toi, genoux pliés.",
+    "Bascule les genoux d’un côté, puis de l’autre.",
+    "Garde les épaules au sol."
+   ],
+   "facile": "Pieds plus écartés.",
+   "intense": "Jambes tendues."
+  },
+  "ex07": {
+   "nom": "Pont fessier",
+   "lea": "pilates",
+   "photo": "lea/pilates.jpg",
+   "video": "",
+   "duree": 60,
+   "materiel": [
+    "tapis"
+   ],
+   "zones": [
+    "hanches"
+   ],
+   "niveau": "débutant",
+   "consignes": [
+    "Pieds à plat, pousse dans les talons.",
+    "Monte le bassin.",
+    "Redescends lentement."
+   ],
+   "facile": "Amplitude réduite.",
+   "intense": "Pause de 5 s en haut.",
+   "noms": [
+    "Pont fessier",
+    "Pont fessier"
+   ]
+  },
+  "ex08": {
+   "nom": "Étirement chat assis",
+   "lea": "respiration",
+   "photo": "lea/respiration.jpg",
+   "video": "",
+   "duree": 60,
+   "materiel": [
+    "tapis"
+   ],
+   "zones": [
+    "dos"
+   ],
+   "niveau": "débutant",
+   "consignes": [
+    "Assis, tends les bras devant toi.",
+    "Arrondis le dos.",
+    "Respire dans le dos."
+   ],
+   "facile": "Mains sur les genoux.",
+   "intense": "Bras plus loin."
+  },
+  "ex09": {
+   "nom": "Flexion latérale debout",
+   "lea": "mobilite",
+   "photo": "lea/mobilite.jpg",
+   "video": "",
+   "duree": 45,
+   "materiel": [],
+   "zones": [
+    "dos",
+    "centre"
+   ],
+   "niveau": "débutant",
+   "consignes": [
+    "Lève un bras au-dessus de la tête.",
+    "Penche-toi sur le côté.",
+    "Reviens au centre, puis change de côté."
+   ],
+   "facile": "Main sur la hanche.",
+   "intense": "Deux bras au-dessus.",
+   "noms": [
+    "Inclinaison sur le côté"
+   ]
+  },
+  "ex10": {
+   "nom": "Squat doux",
+   "lea": "force",
+   "photo": "lea/force.jpg",
+   "video": "",
+   "duree": 60,
+   "materiel": [],
+   "zones": [
+    "jambes"
+   ],
+   "niveau": "débutant",
+   "consignes": [
+    "Pieds largeur de hanches.",
+    "Descends comme pour t’asseoir.",
+    "Remonte en poussant dans les talons."
+   ],
+   "facile": "Chaise derrière toi.",
+   "intense": "Pause de 3 s en bas."
+  },
+  "ex11": {
+   "nom": "Anneau entre les cuisses",
+   "lea": "pilates",
+   "photo": "lea/pilates.jpg",
+   "video": "",
+   "duree": 60,
+   "materiel": [
+    "anneau"
+   ],
+   "zones": [
+    "jambes"
+   ],
+   "niveau": "débutant",
+   "consignes": [
+    "Assis ou allongé, place l’anneau entre les cuisses.",
+    "Serre doucement.",
+    "Relâche lentement."
+   ],
+   "facile": "Serrage léger.",
+   "intense": "Tiens serré 5 s.",
+   "sans": "Remplace l’anneau par un coussin ferme."
+  },
+  "ex12": {
+   "nom": "Anneau devant la poitrine",
+   "lea": "pilates",
+   "photo": "lea/pilates.jpg",
+   "video": "",
+   "duree": 60,
+   "materiel": [
+    "anneau"
+   ],
+   "zones": [
+    "épaules"
+   ],
+   "niveau": "débutant",
+   "consignes": [
+    "Tiens l’anneau à deux mains devant toi.",
+    "Presse doucement.",
+    "Contrôle le retour."
+   ],
+   "facile": "Pression légère.",
+   "intense": "Bras tendus.",
+   "sans": "Presse les paumes l’une contre l’autre."
+  },
+  "ex13": {
+   "nom": "Bande : tirage horizontal",
+   "lea": "pilates",
+   "photo": "lea/pilates.jpg",
+   "video": "",
+   "duree": 60,
+   "materiel": [
+    "bandes"
+   ],
+   "zones": [
+    "dos"
+   ],
+   "niveau": "débutant",
+   "consignes": [
+    "Tiens la bande devant toi.",
+    "Tire les coudes vers l’arrière.",
+    "Serre les omoplates."
+   ],
+   "facile": "Bande légère.",
+   "intense": "Bande plus forte.",
+   "sans": "Fais le même geste les mains vides, omoplates serrées."
+  },
+  "ex14": {
+   "nom": "Bande : abduction debout",
+   "lea": "force",
+   "photo": "lea/force.jpg",
+   "video": "",
+   "duree": 60,
+   "materiel": [
+    "bandes"
+   ],
+   "zones": [
+    "hanches"
+   ],
+   "niveau": "débutant",
+   "consignes": [
+    "Place la bande autour des chevilles.",
+    "Écarte une jambe sur le côté.",
+    "Garde le bassin stable."
+   ],
+   "facile": "Appui sur une chaise.",
+   "intense": "Sans appui.",
+   "sans": "Fais le même geste sans bande, plus lentement."
+  },
+  "ex15": {
+   "nom": "Flexoring : mobilisation des épaules",
+   "lea": "mobilite",
+   "photo": "lea/mobilite.jpg",
+   "video": "",
+   "duree": 60,
+   "materiel": [
+    "flexoring"
+   ],
+   "zones": [
+    "épaules"
+   ],
+   "niveau": "débutant",
+   "consignes": [
+    "Tiens le Flexoring à deux mains.",
+    "Monte et descends lentement.",
+    "Reste sans douleur."
+   ],
+   "facile": "Amplitude réduite.",
+   "intense": "Pause en haut."
+  },
+  "ex16": {
+   "nom": "Flexoring : rotation du buste",
+   "lea": "mobilite",
+   "photo": "lea/mobilite.jpg",
+   "video": "",
+   "duree": 60,
+   "materiel": [
+    "flexoring"
+   ],
+   "zones": [
+    "dos",
+    "centre"
+   ],
+   "niveau": "débutant",
+   "consignes": [
+    "Tiens le Flexoring devant toi.",
+    "Tourne le buste à droite, puis à gauche.",
+    "Garde les hanches fixes."
+   ],
+   "facile": "Petite rotation.",
+   "intense": "Bras tendus."
+  },
+  "ex17": {
+   "nom": "Rouleau : mollets",
+   "lea": "recuperation",
+   "photo": "lea/recuperation.jpg",
+   "video": "",
+   "duree": 90,
+   "materiel": [
+    "rouleau"
+   ],
+   "zones": [
+    "jambes"
+   ],
+   "niveau": "débutant",
+   "consignes": [
+    "Place le rouleau sous les mollets.",
+    "Roule lentement.",
+    "Respire sur les zones sensibles."
+   ],
+   "facile": "Un mollet à la fois.",
+   "intense": "Jambes croisées."
+  },
+  "ex18": {
+   "nom": "Rouleau : haut du dos",
+   "lea": "recuperation",
+   "photo": "lea/recuperation.jpg",
+   "video": "",
+   "duree": 90,
+   "materiel": [
+    "rouleau"
+   ],
+   "zones": [
+    "dos"
+   ],
+   "niveau": "débutant",
+   "consignes": [
+    "Place le rouleau sous les omoplates.",
+    "Fais de petits mouvements.",
+    "Garde la tête soutenue."
+   ],
+   "facile": "Amplitude très réduite.",
+   "intense": "Bras croisés sur la poitrine."
+  },
+  "ex19": {
+   "nom": "Balle : plante du pied",
+   "lea": "recuperation",
+   "photo": "lea/recuperation.jpg",
+   "video": "",
+   "duree": 60,
+   "materiel": [
+    "balle"
+   ],
+   "zones": [
+    "jambes"
+   ],
+   "niveau": "débutant",
+   "consignes": [
+    "Place la balle sous le pied.",
+    "Roule lentement du talon aux orteils.",
+    "Garde une pression douce."
+   ],
+   "facile": "Assis.",
+   "intense": "Debout avec appui."
+  },
+  "ex20": {
+   "nom": "Tapis d’acupression : détente",
+   "lea": "recuperation",
+   "photo": "lea/recuperation.jpg",
+   "video": "",
+   "duree": 180,
+   "materiel": [
+    "acupression"
+   ],
+   "zones": [
+    "dos"
+   ],
+   "niveau": "débutant",
+   "consignes": [
+    "Allonge-toi sur le tapis.",
+    "Respire lentement.",
+    "Relâche tout le corps."
+   ],
+   "facile": "Garde un T-shirt fin.",
+   "intense": "Peau directe si tu le tolères."
+  },
+  "ex21": {
+   "nom": "Sangle : étirement arrière des cuisses",
+   "lea": "recuperation",
+   "photo": "lea/recuperation.jpg",
+   "video": "",
+   "duree": 60,
+   "materiel": [
+    "sangle"
+   ],
+   "zones": [
+    "jambes"
+   ],
+   "niveau": "débutant",
+   "consignes": [
+    "Allonge-toi, sangle sous le pied.",
+    "Monte la jambe vers le ciel.",
+    "Va sans forcer."
+   ],
+   "facile": "Genou plié.",
+   "intense": "Jambe tendue.",
+   "sans": "Tiens l’arrière de la cuisse avec tes mains."
+  },
+  "ex22": {
+   "nom": "Roue de yoga : ouverture du dos",
+   "lea": "recuperation",
+   "photo": "lea/recuperation.jpg",
+   "video": "",
+   "duree": 60,
+   "materiel": [
+    "roue"
+   ],
+   "zones": [
+    "dos"
+   ],
+   "niveau": "débutant",
+   "consignes": [
+    "Place la roue sous le dos.",
+    "Ouvre la poitrine.",
+    "Descends avec contrôle."
+   ],
+   "facile": "Roue contre un mur.",
+   "intense": "Bras au-dessus de la tête."
+  },
+  "ex23": {
+   "nom": "Kettlebell : soulevé de terre doux",
+   "lea": "force",
+   "photo": "lea/force.jpg",
+   "video": "",
+   "duree": 60,
+   "materiel": [
+    "kettlebell"
+   ],
+   "zones": [
+    "jambes",
+    "dos"
+   ],
+   "niveau": "débutant",
+   "consignes": [
+    "Dos plat, hanches en arrière.",
+    "Attrape la kettlebell.",
+    "Remonte en serrant les fessiers."
+   ],
+   "facile": "Sans charge, geste seul.",
+   "intense": "Pause de 3 s en haut."
+  },
+  "ex24": {
+   "nom": "Kettlebell : goblet squat",
+   "lea": "force",
+   "photo": "lea/force.jpg",
+   "video": "",
+   "duree": 60,
+   "materiel": [
+    "kettlebell"
+   ],
+   "zones": [
+    "jambes"
+   ],
+   "niveau": "débutant",
+   "consignes": [
+    "Tiens la kettlebell contre la poitrine.",
+    "Descends en squat contrôlé.",
+    "Garde les talons au sol."
+   ],
+   "facile": "Sans charge.",
+   "intense": "Descente lente en 4 s."
+  },
+  "ex25": {
+   "nom": "Roue abdominale : à genoux",
+   "lea": "force",
+   "photo": "lea/force.jpg",
+   "video": "",
+   "duree": 45,
+   "materiel": [
+    "roue-abdominale"
+   ],
+   "zones": [
+    "centre"
+   ],
+   "niveau": "débutant",
+   "consignes": [
+    "À genoux, roule doucement devant toi.",
+    "Reviens avec les abdos.",
+    "Garde le dos neutre."
+   ],
+   "facile": "Petite amplitude.",
+   "intense": "Amplitude plus grande."
+  },
+  "ex26": {
+   "nom": "Planche sur les genoux",
+   "lea": "pilates",
+   "photo": "lea/pilates.jpg",
+   "video": "",
+   "duree": 40,
+   "materiel": [
+    "tapis"
+   ],
+   "zones": [
+    "centre"
+   ],
+   "niveau": "débutant",
+   "consignes": [
+    "Pose les avant-bras au sol.",
+    "Aligne le corps des genoux à la tête.",
+    "Respire."
+   ],
+   "facile": "Genoux plus avancés.",
+   "intense": "Planche complète."
+  },
+  "ex27": {
+   "nom": "Bird-dog",
+   "lea": "mobilite",
+   "photo": "lea/mobilite.jpg",
+   "video": "",
+   "duree": 60,
+   "materiel": [
+    "tapis"
+   ],
+   "zones": [
+    "centre",
+    "dos"
+   ],
+   "niveau": "débutant",
+   "consignes": [
+    "Place-toi à quatre pattes.",
+    "Tends le bras droit et la jambe gauche.",
+    "Alterne lentement."
+   ],
+   "facile": "Bras seul.",
+   "intense": "Pause de 5 s."
+  },
+  "ex28": {
+   "nom": "Étirement du psoas",
+   "lea": "mobilite",
+   "photo": "lea/mobilite.jpg",
+   "video": "",
+   "duree": 60,
+   "materiel": [
+    "tapis"
+   ],
+   "zones": [
+    "hanches"
+   ],
+   "niveau": "débutant",
+   "consignes": [
+    "Fente basse, genou arrière au sol.",
+    "Avance doucement le bassin.",
+    "Garde le buste droit."
+   ],
+   "facile": "Coussin sous le genou.",
+   "intense": "Bras au-dessus de la tête.",
+   "noms": [
+    "Étirement de l’avant de la hanche",
+    "Étirement des fléchisseurs de hanche"
+   ]
+  },
+  "ex29": {
+   "nom": "Figure 4 allongé",
+   "lea": "recuperation",
+   "photo": "lea/recuperation.jpg",
+   "video": "",
+   "duree": 60,
+   "materiel": [
+    "tapis"
+   ],
+   "zones": [
+    "hanches"
+   ],
+   "niveau": "débutant",
+   "consignes": [
+    "Pose la cheville sur le genou opposé.",
+    "Tire doucement vers toi.",
+    "Respire."
+   ],
+   "facile": "Pied au sol.",
+   "intense": "Tire plus près.",
+   "noms": [
+    "Étirement des fessiers",
+    "Étirement des fessiers"
+   ]
+  },
+  "ex30": {
+   "nom": "Respiration 4-6 du soir",
+   "lea": "respiration",
+   "photo": "lea/respiration.jpg",
+   "video": "",
+   "duree": 120,
+   "materiel": [],
+   "zones": [
+    "centre"
+   ],
+   "niveau": "débutant",
+   "consignes": [
+    "Inspire sur 4 temps.",
+    "Expire sur 6 temps.",
+    "Ferme les yeux."
+   ],
+   "facile": "Inspire 3, expire 4.",
+   "intense": "Expire 8 temps."
+  },
   "ouverture": {
    "nom": "Rotations articulaires",
    "noms": [
@@ -24,7 +674,8 @@
     "Respire tranquillement, sans bloquer."
    ],
    "facile": "Fais les cercles assise ou assis sur une chaise, plus petits.",
-   "intense": "Agrandis les cercles, toujours sans élan."
+   "intense": "Agrandis les cercles, toujours sans élan.",
+   "lea": "mobilite"
   },
   "hanches-90-90": {
    "nom": "Bascule des genoux 90/90",
@@ -47,7 +698,8 @@
     "Souffle pendant la bascule, inspire au retour."
    ],
    "facile": "Garde les mains en appui derrière toi.",
-   "intense": "Décolle les mains du sol, buste droit."
+   "intense": "Décolle les mains du sol, buste droit.",
+   "lea": "mobilite"
   },
   "cercles-hanche": {
    "nom": "Cercles de hanche debout",
@@ -68,76 +720,8 @@
     "Respire régulièrement, buste immobile."
    ],
    "facile": "Garde la main au mur et réduis le cercle.",
-   "intense": "Lâche le mur et ralentis encore le cercle."
-  },
-  "pont-fessier": {
-   "nom": "Pont fessier",
-   "noms": [
-    "Pont fessier"
-   ],
-   "photo": "media/11-0.jpg",
-   "video": "",
-   "reps": 12,
-   "materiel": [
-    "tapis"
-   ],
-   "zones": [
-    "hanches",
-    "centre"
-   ],
-   "niveau": "débutant",
-   "consignes": [
-    "Sur le dos, genoux pliés, pieds au sol.",
-    "Soulève le bassin, tiens une seconde, redescends doucement.",
-    "Souffle en montant, inspire en descendant."
-   ],
-   "facile": "Monte moins haut.",
-   "intense": "Tiens 3 secondes en haut."
-  },
-  "flechisseurs": {
-   "nom": "Étirement de l’avant de la hanche",
-   "noms": [
-    "Étirement des fléchisseurs de hanche"
-   ],
-   "photo": "prises/mobilite-28/etirement-flechisseurs-hanche.jpg",
-   "video": "prises/mobilite-28/etirement-flechisseurs-hanche.mp4",
-   "duree": 30,
-   "materiel": [
-    "tapis"
-   ],
-   "zones": [
-    "hanches"
-   ],
-   "niveau": "débutant",
-   "consignes": [
-    "Un genou au sol, l’autre pied devant toi.",
-    "Redresse le buste et rentre légèrement le bassin.",
-    "Respire lentement, relâche à chaque expiration."
-   ],
-   "facile": "Tiens-toi à une chaise et avance moins.",
-   "intense": "Lève le bras du côté du genou au sol."
-  },
-  "respiration": {
-   "nom": "Respiration abdominale",
-   "noms": [
-    "Respiration abdominale",
-    "Respiration abdominale guidée — inspire 4 temps par le nez, expire 6 temps, sans forcer"
-   ],
-   "photo": "prises/mobilite-28/respiration-abdominale-guidee.jpg",
-   "video": "prises/mobilite-28/respiration-abdominale-guidee.mp4",
-   "duree": 60,
-   "materiel": [],
-   "zones": [
-    "centre"
-   ],
-   "niveau": "débutant",
-   "consignes": [
-    "Installe-toi confortablement, mains sur le ventre.",
-    "Laisse le ventre se gonfler, puis redescendre.",
-    "Inspire sur 4 temps, expire sur 6, sans forcer."
-   ],
-   "facile": "Respire à ton rythme, sans compter.",
-   "intense": "Allonge l’expiration tant que c’est confortable."
+   "intense": "Lâche le mur et ralentis encore le cercle.",
+   "lea": "mobilite"
   },
   "cheville-mur": {
    "nom": "Genou vers le mur",
@@ -158,7 +742,8 @@
     "Souffle en avançant, inspire au retour."
    ],
    "facile": "Rapproche ton pied du mur.",
-   "intense": "Éloigne un peu le pied, talon toujours posé."
+   "intense": "Éloigne un peu le pied, talon toujours posé.",
+   "lea": "mobilite"
   },
   "pointes": {
    "nom": "Montées sur pointes",
@@ -180,7 +765,8 @@
     "Souffle en montant, inspire en descendant."
    ],
    "facile": "Garde les deux mains au mur.",
-   "intense": "Un seul pied à la fois, avec appui."
+   "intense": "Un seul pied à la fois, avec appui.",
+   "lea": "mobilite"
   },
   "extension-genou": {
    "nom": "Extension du genou",
@@ -202,7 +788,8 @@
     "Souffle en tendant, inspire en relâchant."
    ],
    "facile": "Tends la jambe à moitié.",
-   "intense": "Tiens la jambe tendue 3 secondes."
+   "intense": "Tiens la jambe tendue 3 secondes.",
+   "lea": "mobilite"
   },
   "squat-chaise": {
    "nom": "Squat avec chaise",
@@ -224,7 +811,8 @@
     "Inspire en descendant, souffle en remontant."
    ],
    "facile": "Descends moins bas, deux mains sur la chaise.",
-   "intense": "Marque 2 secondes en bas."
+   "intense": "Marque 2 secondes en bas.",
+   "lea": "force"
   },
   "marche": {
    "nom": "Marche sur place",
@@ -245,30 +833,8 @@
     "Respire au rythme de tes pas."
    ],
    "facile": "Lève les pieds juste au-dessus du sol.",
-   "intense": "Monte les genoux un peu plus haut."
-  },
-  "chat-vache": {
-   "nom": "Dos rond, dos creux",
-   "noms": [
-    "Chat-vache"
-   ],
-   "photo": "prises/mobilite-28/chat-vache.jpg",
-   "video": "prises/mobilite-28/chat-vache.mp4",
-   "reps": 8,
-   "materiel": [
-    "tapis"
-   ],
-   "zones": [
-    "dos"
-   ],
-   "niveau": "débutant",
-   "consignes": [
-    "À quatre pattes, mains sous les épaules.",
-    "Arrondis doucement le dos, puis creuse légèrement.",
-    "Souffle en arrondissant, inspire en creusant."
-   ],
-   "facile": "Fais-le debout, mains sur les cuisses.",
-   "intense": "Ralentis : 4 secondes par position."
+   "intense": "Monte les genoux un peu plus haut.",
+   "lea": "bienvenue"
   },
   "rotation-dos": {
    "nom": "Rotation du haut du dos",
@@ -292,7 +858,8 @@
     "Inspire en ouvrant, souffle en revenant."
    ],
    "facile": "Réduis l’ouverture.",
-   "intense": "Tiens l’ouverture 2 secondes."
+   "intense": "Tiens l’ouverture 2 secondes.",
+   "lea": "mobilite"
   },
   "rotation-epaules": {
    "nom": "Rotation des épaules",
@@ -313,7 +880,8 @@
     "Souffle en ouvrant, inspire en revenant."
    ],
    "facile": "Petite amplitude, coudes contre le corps.",
-   "intense": "Tiens l’ouverture 3 secondes."
+   "intense": "Tiens l’ouverture 3 secondes.",
+   "lea": "mobilite"
   },
   "omoplates": {
    "nom": "Serrer les omoplates",
@@ -335,7 +903,8 @@
     "Souffle en serrant, inspire en relâchant."
    ],
    "facile": "Serre plus légèrement.",
-   "intense": "Tiens 4 secondes."
+   "intense": "Tiens 4 secondes.",
+   "lea": "mobilite"
   },
   "enchainement-1": {
    "nom": "Enchaînement doux",
@@ -359,7 +928,8 @@
     "Une respiration calme entre chaque geste."
    ],
    "facile": "Un seul tour, très tranquille.",
-   "intense": "Deux tours sans pause, même tempo lent."
+   "intense": "Deux tours sans pause, même tempo lent.",
+   "lea": "mobilite"
   },
   "fente": {
    "nom": "Fente courte",
@@ -381,30 +951,8 @@
     "Inspire en descendant, souffle en remontant."
    ],
    "facile": "Remplace par un petit squat avec chaise.",
-   "intense": "Marque 2 secondes en bas."
-  },
-  "fessiers": {
-   "nom": "Étirement des fessiers",
-   "noms": [
-    "Étirement des fessiers"
-   ],
-   "photo": "prises/mobilite-28/etirement-des-fessiers.jpg",
-   "video": "prises/mobilite-28/etirement-des-fessiers.mp4",
-   "duree": 30,
-   "materiel": [
-    "tapis"
-   ],
-   "zones": [
-    "hanches"
-   ],
-   "niveau": "débutant",
-   "consignes": [
-    "Sur le dos, une cheville posée sur le genou opposé.",
-    "Rapproche doucement les jambes de toi.",
-    "Respire lentement et relâche les épaules."
-   ],
-   "facile": "Laisse le pied au sol, sans tirer.",
-   "intense": "Rapproche un peu plus à l’expiration."
+   "intense": "Marque 2 secondes en bas.",
+   "lea": "force"
   },
   "equilibre": {
    "nom": "Équilibre sur un pied",
@@ -426,7 +974,8 @@
     "Respire calmement, regard sur un point fixe."
    ],
    "facile": "Garde le bout des doigts sur le mur.",
-   "intense": "Tourne lentement la tête à gauche, puis à droite."
+   "intense": "Tourne lentement la tête à gauche, puis à droite.",
+   "lea": "mobilite"
   },
   "enchainement-7": {
    "nom": "Enchaînement de la semaine",
@@ -452,7 +1001,8 @@
     "Laisse la respiration donner le rythme."
    ],
    "facile": "Reste en position assise et au sol.",
-   "intense": "Enchaîne debout et au sol, transitions lentes."
+   "intense": "Enchaîne debout et au sol, transitions lentes.",
+   "lea": "mobilite"
   },
   "montagne": {
    "nom": "La montagne",
@@ -472,7 +1022,8 @@
     "Respire lentement par le nez."
    ],
    "facile": "Adosse-toi à un mur.",
-   "intense": "Ferme les yeux si tu te sens stable."
+   "intense": "Ferme les yeux si tu te sens stable.",
+   "lea": "bienvenue"
   },
   "bras-ciel": {
    "nom": "Bras vers le ciel",
@@ -492,7 +1043,8 @@
     "Inspire en levant, souffle en redescendant."
    ],
    "facile": "Monte les bras à hauteur d’épaules.",
-   "intense": "Tiens les bras en haut une respiration complète."
+   "intense": "Tiens les bras en haut une respiration complète.",
+   "lea": "mobilite"
   },
   "bras-sangle": {
    "nom": "Bras levés avec la sangle",
@@ -513,26 +1065,8 @@
     "Inspire en levant, souffle en redescendant."
    ],
    "facile": "Écarte davantage les mains.",
-   "intense": "Rapproche un peu les mains."
-  },
-  "inclinaison": {
-   "nom": "Inclinaison sur le côté",
-   "noms": [],
-   "photo": "prises/yoga/inclinaison-laterale.jpg",
-   "video": "prises/yoga/inclinaison-laterale.mp4",
-   "duree": 45,
-   "materiel": [],
-   "zones": [
-    "dos"
-   ],
-   "niveau": "débutant",
-   "consignes": [
-    "Debout, pieds largeur de hanches.",
-    "Glisse une main vers le genou sans tourner le buste. Alterne.",
-    "Souffle en t’inclinant, inspire en remontant."
-   ],
-   "facile": "Incline-toi moins.",
-   "intense": "Lève le bras opposé au-dessus de la tête."
+   "intense": "Rapproche un peu les mains.",
+   "lea": "mobilite"
   },
   "demi-flexion": {
    "nom": "Demi-flexion",
@@ -552,7 +1086,8 @@
     "Souffle en descendant, inspire en remontant."
    ],
    "facile": "Incline le buste à moitié.",
-   "intense": "Garde le dos long 2 secondes en bas."
+   "intense": "Garde le dos long 2 secondes en bas.",
+   "lea": "mobilite"
   },
   "souffle-lateral": {
    "nom": "Souffle latéral",
@@ -573,7 +1108,8 @@
     "Inspire par le nez, souffle doucement par la bouche."
    ],
    "facile": "Garde une respiration plus courte.",
-   "intense": "Allonge l’expiration."
+   "intense": "Allonge l’expiration.",
+   "lea": "respiration"
   },
   "glisse-talon": {
    "nom": "Glissé du talon",
@@ -595,7 +1131,8 @@
     "Souffle en éloignant, inspire en ramenant."
    ],
    "facile": "Fais glisser le talon moins loin.",
-   "intense": "Laisse le talon à 1 cm du sol."
+   "intense": "Laisse le talon à 1 cm du sol.",
+   "lea": "pilates"
   },
   "pont-bassin": {
    "nom": "Pont de bassin",
@@ -617,7 +1154,8 @@
     "Souffle en montant, inspire en descendant."
    ],
    "facile": "Monte moins haut.",
-   "intense": "Déroule le dos vertèbre par vertèbre."
+   "intense": "Déroule le dos vertèbre par vertèbre.",
+   "lea": "pilates"
   },
   "pression-mains": {
    "nom": "Pression des mains",
@@ -639,7 +1177,8 @@
     "Souffle en pressant, inspire en relâchant."
    ],
    "facile": "Presse plus légèrement.",
-   "intense": "Tiens la pression 3 secondes."
+   "intense": "Tiens la pression 3 secondes.",
+   "lea": "pilates"
   },
   "pression-flexoring": {
    "nom": "Pression du Flexoring",
@@ -662,7 +1201,8 @@
     "Souffle en pressant, inspire en relâchant."
    ],
    "facile": "Fais-le mains jointes, sans Flexoring.",
-   "intense": "Tiens la pression 3 secondes."
+   "intense": "Tiens la pression 3 secondes.",
+   "lea": "pilates"
   },
   "pompes-mur": {
    "nom": "Pompes au mur",
@@ -682,7 +1222,8 @@
     "Inspire en pliant, souffle en repoussant."
    ],
    "facile": "Rapproche tes pieds du mur.",
-   "intense": "Recule un peu les pieds."
+   "intense": "Recule un peu les pieds.",
+   "lea": "force"
   },
   "tirage": {
    "nom": "Tirage libre",
@@ -701,7 +1242,8 @@
     "Souffle en tirant, inspire en tendant."
    ],
    "facile": "Réduis l’amplitude.",
-   "intense": "Serre les omoplates 2 secondes."
+   "intense": "Serre les omoplates 2 secondes.",
+   "lea": "force"
   },
   "ouverture-bande": {
    "nom": "Ouverture avec la bande",
@@ -723,7 +1265,8 @@
     "Souffle en ouvrant, inspire au retour."
    ],
    "facile": "Fais-le sans bande.",
-   "intense": "Tiens l’ouverture 2 secondes."
+   "intense": "Tiens l’ouverture 2 secondes.",
+   "lea": "pilates"
   },
   "flexion-coudes": {
    "nom": "Flexion des coudes",
@@ -742,7 +1285,8 @@
     "Souffle en montant, inspire en descendant."
    ],
    "facile": "Un bras à la fois.",
-   "intense": "Descends en 4 secondes."
+   "intense": "Descends en 4 secondes.",
+   "lea": "force"
   },
   "flexion-halteres": {
    "nom": "Flexion des coudes avec haltères",
@@ -763,7 +1307,8 @@
     "Souffle en montant, inspire en descendant."
    ],
    "facile": "Fais-le sans haltères.",
-   "intense": "Descends en 4 secondes."
+   "intense": "Descends en 4 secondes.",
+   "lea": "force"
   },
   "flexion-barre": {
    "nom": "Flexion des coudes à la barre",
@@ -784,7 +1329,8 @@
     "Souffle en montant, inspire en descendant."
    ],
    "facile": "Fais-le sans barre.",
-   "intense": "Descends en 4 secondes."
+   "intense": "Descends en 4 secondes.",
+   "lea": "force"
   },
   "elevations": {
    "nom": "Élévations latérales",
@@ -803,10 +1349,306 @@
     "Souffle en montant, inspire en descendant."
    ],
    "facile": "Monte à mi-hauteur.",
-   "intense": "Tiens 2 secondes en haut."
+   "intense": "Tiens 2 secondes en haut.",
+   "lea": "force"
   }
  },
  "seances": {
+  "d1": {
+   "titre": "Réveil du dos",
+   "type": "mobilite",
+   "lea": "mobilite",
+   "tours": 1,
+   "repos": 0,
+   "blocs": [
+    {
+     "ex": "ex01",
+     "duree": 60
+    },
+    {
+     "ex": "ex03",
+     "duree": 45
+    },
+    {
+     "ex": "ex04",
+     "duree": 45
+    },
+    {
+     "ex": "ex02",
+     "duree": 60
+    },
+    {
+     "ex": "ex06",
+     "duree": 60
+    },
+    {
+     "ex": "ex05",
+     "duree": 60
+    },
+    {
+     "ex": "ex08",
+     "duree": 60
+    },
+    {
+     "ex": "ex30",
+     "duree": 120
+    }
+   ]
+  },
+  "d2": {
+   "titre": "Hanches libres",
+   "type": "mobilite",
+   "lea": "mobilite",
+   "tours": 1,
+   "repos": 0,
+   "blocs": [
+    {
+     "ex": "ex01",
+     "duree": 60
+    },
+    {
+     "ex": "ex09",
+     "duree": 45
+    },
+    {
+     "ex": "ex28",
+     "duree": 30,
+     "cotes": 2
+    },
+    {
+     "ex": "ex06",
+     "duree": 60
+    },
+    {
+     "ex": "ex29",
+     "duree": 30,
+     "cotes": 2
+    },
+    {
+     "ex": "ex07",
+     "duree": 60
+    },
+    {
+     "ex": "ex21",
+     "duree": 30,
+     "cotes": 2
+    },
+    {
+     "ex": "ex30",
+     "duree": 120
+    }
+   ]
+  },
+  "d3": {
+   "titre": "Épaules et nuque",
+   "type": "mobilite",
+   "lea": "mobilite",
+   "tours": 1,
+   "repos": 0,
+   "blocs": [
+    {
+     "ex": "ex01",
+     "duree": 60
+    },
+    {
+     "ex": "ex03",
+     "duree": 45
+    },
+    {
+     "ex": "ex04",
+     "duree": 45
+    },
+    {
+     "ex": "ex05",
+     "duree": 60
+    },
+    {
+     "ex": "ex13",
+     "duree": 60
+    },
+    {
+     "ex": "ex27",
+     "duree": 60
+    },
+    {
+     "ex": "ex08",
+     "duree": 60
+    },
+    {
+     "ex": "ex30",
+     "duree": 120
+    }
+   ]
+  },
+  "d4": {
+   "titre": "Jambes douces",
+   "type": "mobilite",
+   "lea": "mobilite",
+   "tours": 1,
+   "repos": 0,
+   "blocs": [
+    {
+     "ex": "ex01",
+     "duree": 60
+    },
+    {
+     "ex": "ex10",
+     "duree": 60
+    },
+    {
+     "ex": "ex07",
+     "duree": 60
+    },
+    {
+     "ex": "ex14",
+     "duree": 30,
+     "cotes": 2
+    },
+    {
+     "ex": "ex26",
+     "duree": 40
+    },
+    {
+     "ex": "ex29",
+     "duree": 30,
+     "cotes": 2
+    },
+    {
+     "ex": "ex21",
+     "duree": 30,
+     "cotes": 2
+    },
+    {
+     "ex": "ex30",
+     "duree": 120
+    }
+   ]
+  },
+  "d5": {
+   "titre": "Dos complet",
+   "type": "mobilite",
+   "lea": "mobilite",
+   "tours": 1,
+   "repos": 0,
+   "blocs": [
+    {
+     "ex": "ex01",
+     "duree": 60
+    },
+    {
+     "ex": "ex02",
+     "duree": 60
+    },
+    {
+     "ex": "ex27",
+     "duree": 60
+    },
+    {
+     "ex": "ex07",
+     "duree": 60
+    },
+    {
+     "ex": "ex13",
+     "duree": 60
+    },
+    {
+     "ex": "ex28",
+     "duree": 30,
+     "cotes": 2
+    },
+    {
+     "ex": "ex08",
+     "duree": 60
+    },
+    {
+     "ex": "ex30",
+     "duree": 120
+    }
+   ]
+  },
+  "d6": {
+   "titre": "Équilibre et gainage doux",
+   "type": "mobilite",
+   "lea": "mobilite",
+   "tours": 1,
+   "repos": 0,
+   "blocs": [
+    {
+     "ex": "ex01",
+     "duree": 60
+    },
+    {
+     "ex": "ex27",
+     "duree": 60
+    },
+    {
+     "ex": "ex26",
+     "duree": 40
+    },
+    {
+     "ex": "ex10",
+     "duree": 60
+    },
+    {
+     "ex": "ex11",
+     "duree": 60
+    },
+    {
+     "ex": "ex09",
+     "duree": 45
+    },
+    {
+     "ex": "ex29",
+     "duree": 30,
+     "cotes": 2
+    },
+    {
+     "ex": "ex30",
+     "duree": 120
+    }
+   ]
+  },
+  "d7": {
+   "titre": "Bilan et détente",
+   "type": "mobilite",
+   "lea": "mobilite",
+   "tours": 1,
+   "repos": 0,
+   "blocs": [
+    {
+     "ex": "ex01",
+     "duree": 60
+    },
+    {
+     "ex": "ex02",
+     "duree": 60
+    },
+    {
+     "ex": "ex06",
+     "duree": 60
+    },
+    {
+     "ex": "ex05",
+     "duree": 60
+    },
+    {
+     "ex": "ex20",
+     "duree": 180
+    },
+    {
+     "ex": "ex29",
+     "duree": 30,
+     "cotes": 2
+    },
+    {
+     "ex": "ex30",
+     "duree": 120
+    }
+   ],
+   "sans": {
+    "ex20": "ex08"
+   }
+  },
   "x5": {
    "titre": "Express 5 minutes",
    "type": "express",
@@ -822,7 +1664,7 @@
      "duree": 60
     },
     {
-     "ex": "inclinaison",
+     "ex": "ex09",
      "duree": 60
     },
     {
@@ -830,10 +1672,11 @@
      "duree": 60
     },
     {
-     "ex": "respiration",
+     "ex": "ex01",
      "duree": 60
     }
-   ]
+   ],
+   "options": {}
   },
   "soir": {
    "titre": "Détente du soir",
@@ -843,28 +1686,29 @@
    "lea": "respiration",
    "blocs": [
     {
-     "ex": "respiration",
+     "ex": "ex01",
      "duree": 90
     },
     {
-     "ex": "chat-vache",
+     "ex": "ex02",
      "duree": 60
     },
     {
-     "ex": "flechisseurs",
+     "ex": "ex28",
      "duree": 40,
      "cotes": 2
     },
     {
-     "ex": "fessiers",
+     "ex": "ex29",
      "duree": 40,
      "cotes": 2
     },
     {
-     "ex": "respiration",
+     "ex": "ex01",
      "duree": 120
     }
-   ]
+   ],
+   "options": {}
   },
   "y1": {
    "titre": "Réveil debout",
@@ -881,7 +1725,7 @@
      "duree": 45
     },
     {
-     "ex": "inclinaison",
+     "ex": "ex09",
      "duree": 45
     },
     {
@@ -966,7 +1810,8 @@
    "repos": 0,
    "minutes": 6,
    "blocs": [],
-   "acces": "pack"
+   "acces": "pack",
+   "options": {}
   },
   "y3": {
    "titre": "Détente au sol",
@@ -975,7 +1820,8 @@
    "repos": 0,
    "minutes": 8,
    "blocs": [],
-   "acces": "pack"
+   "acces": "pack",
+   "options": {}
   },
   "p2": {
    "titre": "Bassin stable",
@@ -984,7 +1830,8 @@
    "repos": 0,
    "minutes": 8,
    "blocs": [],
-   "acces": "pack"
+   "acces": "pack",
+   "options": {}
   },
   "p3": {
    "titre": "Posture et épaules",
@@ -993,7 +1840,8 @@
    "repos": 0,
    "minutes": 8,
    "blocs": [],
-   "acces": "pack"
+   "acces": "pack",
+   "options": {}
   },
   "m2": {
    "titre": "Bas du corps",
@@ -1002,7 +1850,8 @@
    "repos": 0,
    "minutes": 20,
    "blocs": [],
-   "acces": "pack"
+   "acces": "pack",
+   "options": {}
   },
   "m3": {
    "titre": "Gainage",
@@ -1011,27 +1860,28 @@
    "repos": 0,
    "minutes": 20,
    "blocs": [],
-   "acces": "pack"
+   "acces": "pack",
+   "options": {}
   }
  },
  "programmes": [
   {
    "id": "decouverte",
-   "titre": "7 jours de mobilité",
+   "titre": "7 jours gratuits",
    "objectif": "mobilite",
    "lea": "mobilite",
-   "minutes": "15",
+   "minutes": "8 à 10",
    "niveau": "débutant",
-   "besoin": "Une chaise et un mur. Tapis utile, pas obligatoire.",
-   "texte": "Une semaine pour réveiller tes hanches, ton dos et tes chevilles. Gratuit, sans compte.",
+   "besoin": "Un tapis ou une couverture. Chaque jour a sa version sans matériel.",
+   "texte": "Une semaine pour réveiller ton dos, tes hanches et tes épaules. Gratuit, sans compte.",
    "etapes": [
-    "jour:1",
-    "jour:2",
-    "jour:3",
-    "jour:4",
-    "jour:5",
-    "jour:6",
-    "jour:7"
+    "d1",
+    "d2",
+    "d3",
+    "d4",
+    "d5",
+    "d6",
+    "d7"
    ]
   },
   {
@@ -1047,7 +1897,8 @@
     "p1",
     "p2",
     "p3"
-   ]
+   ],
+   "bientot": true
   },
   {
    "id": "mobilite28",
@@ -1087,7 +1938,8 @@
     "jour:26",
     "jour:27",
     "jour:28"
-   ]
+   ],
+   "bientot": true
   },
   {
    "id": "recuperation",
@@ -1103,7 +1955,8 @@
     "y1",
     "y2",
     "y3"
-   ]
+   ],
+   "bientot": true
   },
   {
    "id": "force",
@@ -1118,7 +1971,8 @@
     "m1",
     "m2",
     "m3"
-   ]
+   ],
+   "bientot": true
   }
  ]
 }
