@@ -22,7 +22,7 @@ p{margin:10px 0}img,video{display:block;max-width:100%}svg{flex:none}
 small{font-size:14px;color:var(--doux);display:block}.petit{font-size:14px}.muted{color:var(--doux)}.link .muted{display:block;font-size:14px}
 .centre{text-align:center}.row{display:flex;align-items:center;justify-content:space-between;gap:14px}
 .sur{color:var(--terre-texte);font-size:13px;font-weight:600;letter-spacing:.13em;text-transform:uppercase;margin:0 0 6px}
-.promesse{font-size:13px;font-weight:600;letter-spacing:.17em;color:var(--sauge);margin:0 0 8px}
+.promesse{font-size:13px;font-weight:600;letter-spacing:.17em;color:var(--sauge);margin:0 0 8px}.promesse em{color:var(--terre-texte);font-style:italic}
 header{display:grid;grid-template-columns:46px 1fr 46px;align-items:center;max-width:760px;margin:auto;padding:calc(12px + env(safe-area-inset-top)) 20px 8px}
 .marque{text-align:center;font:500 24px/1 Playfair,serif;letter-spacing:.055em;color:#29483b}
 .marque small{font:500 9.5px/1 Inter,sans-serif;letter-spacing:.24em;text-transform:uppercase;margin-top:6px;color:inherit}
@@ -41,13 +41,15 @@ nav [aria-current]{color:#456553;font-weight:650}
 .card,.hero,.prog,.pack{background:var(--blanc);border-radius:var(--rayon);box-shadow:var(--ombre)}
 .card{padding:20px;margin:16px 0}.card h3{margin-bottom:4px}
 .lea{width:100%;aspect-ratio:16/9;object-fit:cover;background:#ecdfd0;border-radius:var(--rayon)}
+/* Photos portrait : le cadrage garde toujours le visage de Léa */
+.pose-mobilite{object-position:50% 18%}.pose-pilates{object-position:50% 65%}.pose-recuperation{object-position:50% 95%}.pose-force{object-position:50% 33%}.pose-respiration{object-position:50% 58%}
 section>.lea{margin-bottom:22px}
 .faits{display:flex;flex-wrap:wrap;align-items:center;gap:4px 8px;color:var(--doux);font-size:15px;margin:6px 0}.faits i{width:4px;height:4px;border-radius:50%;background:var(--terre)}
 .bar{display:block;height:7px;border-radius:7px;background:var(--beige);overflow:hidden;margin:10px 0}.bar>*{display:block;height:100%;border-radius:7px;background:var(--terre)}.metric{font:500 26px Playfair,serif}
 
 /* Aujourd'hui */
 .serie b{color:var(--terre-texte)}
-.hero{overflow:hidden;margin:20px 0}.hero .lea{border-radius:0}.hero>div{padding:20px}.hero h2{margin:0 0 4px;font-size:29px}
+.hero{overflow:hidden;margin:20px 0}.hero .lea{border-radius:0;aspect-ratio:1/1}.hero>div{padding:20px}.hero h2{margin:0 0 4px;font-size:29px}
 .fine{display:block;font-size:14px;color:var(--doux);margin:14px 0}.fine .row{color:var(--encre);font-size:16px}
 .resume{display:flex;align-items:center;justify-content:space-between;gap:12px;background:var(--beige);border-radius:18px;padding:14px 18px;margin:16px 0;font-weight:550}
 .courts{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(154px,1fr);gap:12px;overflow-x:auto;margin:0 -20px;padding:2px 20px 14px;scrollbar-width:none;scroll-snap-type:x proximity}

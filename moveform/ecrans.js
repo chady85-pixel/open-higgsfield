@@ -1,13 +1,14 @@
 // Écrans de l'application.
 const marque=()=>'<span class="marque">MOVEFORM<small>Pilates · Mobilité · Équilibre</small></span>'
-const lea=(pose,alt='Léa, coach MOVEFORM')=>`<img class="lea" src="lea/${esc(pose)}.jpg" alt="${esc(alt)}">`
+const lea=(pose,alt='Léa, coach MOVEFORM')=>`<img class="lea pose-${esc(pose)}" src="lea/${esc(pose)}.jpg" alt="${esc(alt)}">`
+const promesse='<p class="promesse">BOUGE <em>MIEUX</em>, CHEZ TOI.</p>'
 const prenom=()=>U.prenom?' '+esc(U.prenom):''
 const LIVRAISON=65,FRAIS=7.99
 const conditions=['Livraison offerte dès 65 €, sinon 7,99 €','Préparé à la commande, expédié sous 8 jours ouvrés','Retours sous 14 jours','Paiement sécurisé','Produits Sveltus']
 
 // ---------- Première ouverture ----------
 function welcome(){
- return `<div class="welcome">${lea('bienvenue','Léa te salue')}<div class="mot">${marque()}<p class="promesse">BOUGEZ MIEUX, CHEZ VOUS.</p><h1>Bonjour, moi c’est <em>Léa.</em></h1><p>Je t’accompagne à la maison, à ton rythme. Six questions, et on commence.</p><a class="btn" href="#debut/1" onclick="vu()">C’est parti ${symbol('next')}</a><a class="link centre" href="#accueil" onclick="vu()">Passer, je découvre seul·e</a></div></div>`
+ return `<div class="welcome">${lea('bienvenue','Léa te salue')}<div class="mot">${marque()}${promesse}<h1>Bonjour, moi c’est <em>Léa.</em></h1><p>Je t’accompagne à la maison, à ton rythme. Six questions, et on commence.</p><a class="btn" href="#debut/1" onclick="vu()">C’est parti ${symbol('next')}</a><a class="link centre" href="#accueil" onclick="vu()">Passer, je découvre seul·e</a></div></div>`
 }
 function vu(){localStorage.setItem('mf-welcome','seen')}
 const questions=[
@@ -45,12 +46,12 @@ function resumeCard(){
 const mots=l=>l.length?l.map(m=>nomMat(m)).join(', '):'Sans accessoire'
 function accueil(){
  const p=actif(),i=p?prochaine(p):-1,h=new Date().getHours(),s=serie(),r=i>=0?p.etapes[i]:null
- const raccourcis=[['x5','Express','5 minutes','bienvenue'],['y1','Mobilité du matin',(catalogue.y1?.minutes||6)+' minutes','mobilite'],['soir','Détente du soir',(catalogue.soir?.minutes||8)+' minutes','respiration']].filter(x=>catalogue[x[0]])
- return `<section class="aujourdhui"><p class="promesse">BOUGEZ MIEUX, CHEZ VOUS.</p><h1>${h<18&&h>4?'Bonjour':'Bonsoir'}${U.prenom?' <em>'+esc(U.prenom)+'</em>':''}</h1>
+ const raccourcis=[['x5','Express','5 minutes','pilates'],['y1','Mobilité du matin',(catalogue.y1?.minutes||6)+' minutes','mobilite'],['soir','Détente du soir',(catalogue.soir?.minutes||8)+' minutes','respiration']].filter(x=>catalogue[x[0]])
+ return `<section class="aujourdhui">${promesse}<h1>${h<18&&h>4?'Bonjour':'Bonsoir'}${U.prenom?' <em>'+esc(U.prenom)+'</em>':''}</h1>
  <p class="serie">${s?`<b>${s} jour${s>1?'s':''} de suite.</b> Continue à ton rythme.`:totalSeances()?'On reprend quand tu veux.':'Ta première séance t’attend, sans pression.'}</p>
  ${resumeCard()}
  ${r?`<article class="hero"><a href="#programme/${p.id}">${lea(p.lea)}</a><div><p class="sur">Ta séance du jour</p><h2>${esc(titreEtape(r))}</h2><p class="faits">${symbol('time',17)} ${minutesEtape(r)} min <i></i> ${esc(p.niveau)}</p><p class="faits">${esc(p.besoin.split('.')[0])}</p><a class="btn" href="#${lienSeance(r)}">Commencer ${symbol('next')}</a><a class="fine" href="#programme/${p.id}"><span>${esc(p.titre)} · étape ${i+1} sur ${p.etapes.length}</span><span class="bar"><span style="width:${100*faites(p)/p.etapes.length}%"></span></span></a></div></article>`:
- `<article class="hero">${lea('bravo')}<div><h2>Tu as tout parcouru</h2><p>Tes séances restent ouvertes. Refais celle qui te plaît.</p><a class="btn" href="#programmes">Choisir une séance</a></div></article>`}
+ `<article class="hero">${lea('respiration')}<div><h2>Tu as tout parcouru</h2><p>Tes séances restent ouvertes. Refais celle qui te plaît.</p><a class="btn" href="#programmes">Choisir une séance</a></div></article>`}
  <h2>Un moment <em>court</em></h2><div class="courts">${many(raccourcis,([id,t,d,l])=>`<a href="#fiche/${id}">${lea(l,'')}<b>${t}</b><span>${d}</span></a>`)}</div>
  ${!U.objectif?`<a class="resume" href="#debut/1"><span><small>Une minute</small>Personnaliser mes séances</span>${symbol('next')}</a>`:''}
  ${link('exercices','Tous les exercices','Avec leurs variantes douces')}${link('securite','Méthode et sécurité')}</section>`

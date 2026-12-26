@@ -6,7 +6,7 @@ const materiels={tapis:'Tapis',anneau:'Anneau',bandes:'Bandes élastiques',flexo
 const accessoires={...materiels,chaussettes:'Chaussettes',acupression:'Tapis d’acupression','roue-abdominale':'Roue abdominale',elastiques:'Set de 3 élastiques'}
 const zones=['dos','hanches','épaules','nuque','jambes','centre'],niveaux=['débutant','intermédiaire','avancé']
 const objectifs={pilates:'Pilates doux',mobilite:'Mobilité quotidienne',recuperation:'Récupération',force:'Force à la maison'}
-const poses={bienvenue:'Salut',pilates:'Pilates',mobilite:'Mobilité',recuperation:'Récupération',respiration:'Respiration',bravo:'Bravo'}
+const poses={bienvenue:'Salut',pilates:'Pilates',mobilite:'Mobilité',recuperation:'Récupération',respiration:'Respiration',force:'Force',bravo:'Bravo'}
 let D,E,onglet='stats',modifie=false
 async function api(c,o={}){
  const r=await fetch('/api/admin/'+c,{credentials:'same-origin',...o});let d={}
